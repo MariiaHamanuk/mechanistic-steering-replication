@@ -40,7 +40,17 @@ def acts_name(pooling: str, layer: int) -> str:
     return f"acts_L{layer:02d}.npy" if pooling == "all" else f"acts_{pooling}_L{layer:02d}.npy"
 
 
+def _quiet():
+    # Newer scikit-learn (>=1.8) prints several FutureWarnings per LogisticRegressionCV fit about defaults that
+    # change in 1.10/1.11 (scoring, l1_ratios, legacy attributes). The current defaults are the ones we want;
+    # passing the new arguments explicitly would break older scikit-learn, so just silence the notices.
+    import warnings
+
+    warnings.filterwarnings("ignore", category=FutureWarning)
+
+
 def fit_layer(X, labels, train, test, features, scale=False):
+    _quiet()  # runs inside each joblib worker process
     from sklearn.linear_model import LogisticRegressionCV, RidgeCV
     from sklearn.metrics import accuracy_score, r2_score
 
@@ -98,6 +108,8 @@ def main():
     p.add_argument("--scale", action="store_true", help="standardise each dimension before fitting")
     p.add_argument("--pooling", default="all", help="which collected pooling variant to fit (see hooks.py)")
     args = p.parse_args()
+    _quiet()
+    os.environ["PYTHONWARNINGS"] = "ignore::FutureWarning"  # inherited by the joblib worker processes
     sfx = pooling_suffix(args.pooling)
 
     run = Path(args.run)

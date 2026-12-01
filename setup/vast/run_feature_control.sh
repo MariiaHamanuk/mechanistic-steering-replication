@@ -21,6 +21,7 @@ load_conda
 activate_env lerobot || exit 1
 cd "$REPO_ROOT"
 export MUJOCO_GL=egl
+export PYTHONWARNINGS="ignore::FutureWarning"  # scikit-learn/transformers deprecation notices flood the log
 
 MODEL="${MODEL:-pi05}"
 case "$MODEL" in
