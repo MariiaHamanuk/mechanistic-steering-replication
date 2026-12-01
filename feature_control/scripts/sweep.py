@@ -11,6 +11,14 @@ B) Closed-form controller check (paper Eq. 7, Fig. 5): at a chosen layer, ask fo
    (ii) whether the policy's ACTUAL predicted dz moves into the interval.
 
 Uses held-out-episode frames from probe.py, so observers are evaluated on data they were not fit on.
+
+Per-frame logs (for inspecting WHAT changes, not just the averages):
+  frames{sfx}{tag}.csv   one row per (frame, condition): where the hand is (dataset state), the task, the
+                         policy's planned chunk-mean action (base / each sweep setting / each controller target),
+                         its change vs base, and the observer value before/after the intervention
+  frames{sfx}{tag}.npz   the full predicted action chunks per condition + a few camera images
+                         (plot with feature_control/scripts/plot_frames.py)
+This is still OFFLINE: the policy's planned actions on recorded frames; the robot is not moved.
 --pooling picks the observers fit by `probe.py --pooling <p>`; the shift is then applied to exactly the
 tokens of that pooling (see hooks.py). Steering the LAST layer's output cannot change the actions (its
 output is never read), so it shows ~0 in the sweep and is never used as the controller layer.
@@ -39,6 +47,45 @@ from feature_control.hooks import PrefixSteer, Probe, Steer  # noqa: E402
 ACTION_DIM = {"dz": 2, "gripper_cmd": 6}
 
 
+STATE_COLS = ["x", "y", "z", "roll", "pitch", "yaw", "gripper_state"]
+ACT_NAMES = ["dx", "dy", "dz", "droll", "dpitch", "dyaw", "gripper"]
+
+
+def write_frame_logs(stem, lab, rows, tasks, images, chunks, obs, ctrl, args):
+    """frames*.csv (one row per frame x condition) + frames*.npz (full chunks, images)."""
+    import csv
+
+    base = chunks["base"].mean(1)
+    header = (["condition", "kind", "feature", "layer", "alpha_or_target", "i", "episode", "frame", "task"]
+              + [f"state_{c}" for c in STATE_COLS] + ["label_dz", "label_gripper_cmd"]
+              + [f"pred_{a}" for a in ACT_NAMES] + ["delta_pred_dz", "delta_pred_gripper"]
+              + ["xi_before", "xi_after", "u_rel_norm"])
+    with open(f"{stem}.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(header)
+        for cond, ch in chunks.items():
+            kind, feat, layer, val = (cond.split("|") + ["", "", ""])[:4] if cond != "base" else ("base", "", "", "")
+            m = ch.mean(1)
+            ob = obs.get(cond)
+            for i, r in enumerate(rows):
+                w.writerow([cond, kind, feat, layer, val, i, int(lab["episode_index"][r]), int(lab["frame_index"][r]),
+                            tasks[i]]
+                           + [f"{float(lab[c][r]):.5f}" for c in STATE_COLS]
+                           + [f"{float(lab['dz'][r]):.5f}", int(lab["gripper_cmd"][r])]
+                           + [f"{v:.5f}" for v in m[i]]
+                           + [f"{m[i, 2] - base[i, 2]:+.5f}", f"{m[i, 6] - base[i, 6]:+.5f}"]
+                           + ([f"{ob['xi_before'][i]:.5f}", f"{ob['xi_after'][i]:.5f}", f"{ob['u_rel'][i]:.5f}"]
+                              if ob is not None and len(ob["xi_before"]) == len(rows) else ["", "", ""]))
+    arrays = {f"chunk:{c}": v for c, v in chunks.items()}
+    arrays.update({f"obs:{c}:{k}": v for c, o in obs.items() for k, v in o.items()})
+    np.savez_compressed(
+        f"{stem}.npz", rows=rows, episode_index=lab["episode_index"][rows], frame_index=lab["frame_index"][rows],
+        tasks=np.array(tasks), images=images, state=np.stack([lab[c][rows] for c in STATE_COLS], 1),
+        label_dz=lab["dz"][rows], conditions=np.array(list(chunks)), ctrl_json=json.dumps(ctrl),
+        pooling=args.pooling, **arrays)
+    print(f"[sweep] per-frame logs -> {stem}.csv / .npz ({len(chunks)} conditions x {len(rows)} frames)")
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--run", required=True)
@@ -56,6 +103,7 @@ def main():
     p.add_argument("--margin_sd", type=float, default=0.0,
                    help="controller aims this many label-SDs inside the interval (0 = paper's minimal shift)")
     p.add_argument("--pooling", default="all", help="observer set from probe.py --pooling (all | no_state | images)")
+    p.add_argument("--n_images", type=int, default=12, help="camera images saved in frames*.npz for plotting")
     args = p.parse_args()
     sfx = "" if args.pooling == "all" else f"_{args.pooling}"
 
@@ -87,6 +135,10 @@ def main():
     policy, pre, post, cfg = load_policy(meta["policy"], dtype=dtype)
     rmap = feature_rename_map(cfg, ds.meta.features)
     items = [rename(it, rmap) for it in items]
+    tasks = [str(it.get("task", "")) for it in items]
+    cam = sorted(k for k in items[0] if k.startswith("observation.images."))[0]
+    images = np.stack([(it[cam].float().clamp(0, 1).permute(1, 2, 0).numpy() * 255).astype(np.uint8)
+                       for it in items[: args.n_images]])
     from feature_control.hooks import find_vlm_layers
     vlm_dtype = str(next(find_vlm_layers(policy)[0].parameters()).dtype)
     print(f"[sweep] requested dtype {dtype}; VLM weights are {vlm_dtype}; pooling {args.pooling}", flush=True)
@@ -95,16 +147,26 @@ def main():
     noises = [torch.randn((len(items[i: i + args.batch]), cfg.chunk_size, cfg.max_action_dim), generator=gen)
               for i in range(0, len(items), args.batch)]
 
-    def predict():
+    chunks = {}  # condition -> (n, horizon, action_dim) planned actions
+    obs = {}  # condition -> per-frame observer stats
+
+    def predict(cond=None, steer=None):
         out = []
         for b, n in zip(batches, noises):
             with torch.no_grad():
-                out.append(post(policy.predict_action_chunk(b, noise=n)).float().cpu().numpy()[:, :horizon].mean(1))
-        return np.concatenate(out)  # (n, action_dim)
+                out.append(post(policy.predict_action_chunk(b, noise=n)).float().cpu().numpy()[:, :horizon])
+        ch = np.concatenate(out)  # (n, horizon, action_dim)
+        if cond is not None:
+            chunks[cond] = ch.astype(np.float32)
+            if steer is not None:
+                st = steer.stats
+                obs[cond] = {"xi_before": np.array(st["xi_before"]), "xi_after": np.array(st["xi_after"]),
+                             "u_rel": np.array(st["u_norm"]) / np.maximum(np.array(st["x_norm"]), 1e-12)}
+        return ch.mean(1)  # (n, action_dim) chunk-mean
 
     t0 = time.time()
     torch.cuda.synchronize()
-    base = predict()
+    base = predict("base")
     base_ms = (time.time() - t0) / len(items) * 1000
 
     def probe(f, l):
@@ -119,8 +181,9 @@ def main():
         for l in layers:
             row = {}
             for a in alphas:
-                h = PrefixSteer(policy, [Steer(probe(f, l), mode="fixed", alpha=a)], pooling=args.pooling)
-                pred = predict()
+                st = Steer(probe(f, l), mode="fixed", alpha=a)
+                h = PrefixSteer(policy, [st], pooling=args.pooling)
+                pred = predict(f"sweep|{f}|{l}|{a}", st)
                 h.remove()
                 row[str(a)] = float((pred[:, dim] - base[:, dim]).mean())
             sweep[f][l] = row
@@ -145,7 +208,7 @@ def main():
         h = PrefixSteer(policy, [s], pooling=args.pooling)
         torch.cuda.synchronize()
         t1 = time.time()
-        pred = predict()
+        pred = predict(f"ctrl|dz|{l}|{name}", s)
         steer_ms = (time.time() - t1) / len(items) * 1000
         h.remove()
         inside = lambda v: (v >= lo - tol) & (v <= hi + tol)  # noqa: E731
@@ -169,6 +232,7 @@ def main():
            "base_ms_per_frame": base_ms, "sweep": sweep, "controller": ctrl}
     out_json = run / f"sweep_results{sfx}{args.tag}.json"
     out_json.write_text(json.dumps(out, indent=2))
+    write_frame_logs(run / f"frames{sfx}{args.tag}", lab, rows, tasks, images, chunks, obs, ctrl, args)
     if args.skip_sweep:
         print(f"[sweep] DONE (controller only) -> {out_json}")
         return

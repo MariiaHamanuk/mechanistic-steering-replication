@@ -46,7 +46,10 @@ probe_all() {  # $1 = run dir, rest = extra args
 sweep_all() {
   local d="$1"; shift
   local p
-  for p in ${POOLINGS//,/ }; do python $S/sweep.py --run "$d" --pooling "$p" "$@" || return 1; done
+  for p in ${POOLINGS//,/ }; do
+    python $S/sweep.py --run "$d" --pooling "$p" "$@" || return 1
+    python $S/plot_frames.py --run "$d" --pooling "$p" || echo "!! plot_frames failed for $p (logs are still saved)"
+  done
 }
 
 smoke() {
