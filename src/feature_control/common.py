@@ -20,9 +20,10 @@ def load_policy(path: str, device: str = "cuda", dtype: str = "bfloat16"):
     if hasattr(cfg, "dtype"):  # pi0 / pi0.5
         cfg.dtype = torch.bfloat16 if dtype == "bfloat16" else torch.float32
     policy = get_policy_class(cfg.type).from_pretrained(path, config=cfg)
-    if not hasattr(cfg, "dtype") and dtype == "float32":
-        # SmolVLA has no dtype option: its VLM is loaded in bf16, the expert/projections in fp32
+    if dtype == "float32":
+        # SmolVLA ignores any dtype setting: its VLM is loaded in bf16, the expert/projections in fp32
         # ("bfloat16" keeps that native mix; casting everything to bf16 would break the fp32 noise input).
+        # So cast explicitly (a no-op for pi0/pi0.5, which already honoured cfg.dtype).
         policy.float()
     policy.to(device).eval()
     pre, post = make_pre_post_processors(

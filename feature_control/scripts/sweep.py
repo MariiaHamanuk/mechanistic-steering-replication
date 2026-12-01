@@ -87,6 +87,9 @@ def main():
     policy, pre, post, cfg = load_policy(meta["policy"], dtype=dtype)
     rmap = feature_rename_map(cfg, ds.meta.features)
     items = [rename(it, rmap) for it in items]
+    from feature_control.hooks import find_vlm_layers
+    vlm_dtype = str(next(find_vlm_layers(policy)[0].parameters()).dtype)
+    print(f"[sweep] requested dtype {dtype}; VLM weights are {vlm_dtype}; pooling {args.pooling}", flush=True)
     batches = [pre(collate(items[i: i + args.batch])) for i in range(0, len(items), args.batch)]
     gen = torch.Generator(device="cpu").manual_seed(args.seed)
     noises = [torch.randn((len(items[i: i + args.batch]), cfg.chunk_size, cfg.max_action_dim), generator=gen)
@@ -162,7 +165,7 @@ def main():
               f"mean dz {base[:, 2].mean():+.4f} -> {pred[:, 2].mean():+.4f}", flush=True)
 
     out = {"n_frames": len(items), "alphas": alphas, "alpha_units": "fraction of ||x_l||", "dtype": dtype,
-           "pooling": args.pooling, "policy": meta["policy"],
+           "pooling": args.pooling, "policy": meta["policy"], "vlm_dtype": vlm_dtype,
            "base_ms_per_frame": base_ms, "sweep": sweep, "controller": ctrl}
     out_json = run / f"sweep_results{sfx}{args.tag}.json"
     out_json.write_text(json.dumps(out, indent=2))
