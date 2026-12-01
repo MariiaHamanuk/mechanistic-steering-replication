@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One-time setup for the "Observing and Controlling Features in VLAs" replication (LeRobot, PyTorch,
-# pi0.5 + LIBERO) on a vast.ai instance. Safe to re-run.
+# pi0.5 / SmolVLA + LIBERO) on a vast.ai instance. Safe to re-run.
 #   bash setup/vast/setup_lerobot.sh
 set -euo pipefail
 
@@ -33,7 +33,7 @@ if ! conda env list | grep -qE "^$ENV_NAME\s"; then
 fi
 activate_env "$ENV_NAME"
 export CMAKE_POLICY_VERSION_MINIMUM=3.5
-pip install "lerobot[pi,libero]==$LEROBOT_VERSION" scikit-learn matplotlib
+pip install "lerobot[smolvla,pi,libero]==$LEROBOT_VERSION" scikit-learn matplotlib
 # Our code lives in src/: put it on sys.path (no reinstall of our package's deps needed).
 echo "$REPO_ROOT/src" > "$(python -c 'import site; print(site.getsitepackages()[0])')/vla_mech_interp_src.pth"
 
@@ -44,17 +44,19 @@ assert torch.cuda.is_available(), "PyTorch does not see the GPU"
 print("GPU:", torch.cuda.get_device_name(0), f"{torch.cuda.get_device_properties(0).total_memory/1e9:.0f} GB")
 import lerobot, sklearn  # noqa: F401
 from lerobot.policies.pi05.modeling_pi05 import PI05Policy  # noqa: F401
+from lerobot.policies.smolvla.modeling_smolvla import SmolVLAPolicy  # noqa: F401
 from feature_control.hooks import PrefixTap  # noqa: F401
 from huggingface_hub import hf_hub_download
-try:
-    hf_hub_download("lerobot/pi05_libero", "config.json")
-    print("Hugging Face: lerobot/pi05_libero is accessible")
-except Exception as e:
-    print("!! Cannot download lerobot/pi05_libero:", type(e).__name__, e)
-    print("!! If it says gated/401: open https://huggingface.co/lerobot/pi05_libero, accept the license,")
-    print("!! then run:  huggingface-cli login   (paste a read token)")
+for repo in ("HuggingFaceVLA/smolvla_libero", "HuggingFaceTB/SmolVLM2-500M-Instruct", "lerobot/pi05_libero"):
+    try:
+        hf_hub_download(repo, "config.json")
+        print(f"Hugging Face: {repo} is accessible")
+    except Exception as e:
+        print(f"!! Cannot download {repo}:", type(e).__name__, e)
+        print(f"!! If it says gated/401: open https://huggingface.co/{repo}, accept the license,")
+        print("!! then run:  hf auth login   (paste a read token)")
 print("lerobot", lerobot.__version__, "OK")
 EOF
 
 echo
-echo "Setup finished. Next: bash setup/vast/run_feature_control.sh smoke"
+echo "Setup finished. Next: MODEL=smolvla bash setup/vast/run_feature_control.sh smoke   (or MODEL=pi05)"

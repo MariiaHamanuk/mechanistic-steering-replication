@@ -6,12 +6,13 @@ Held-out split: 10% of EPISODES (paper: "held-out 10%", unit not stated; splitti
 near-duplicate neighbouring frames in train and test). Regularisation strength is picked by internal
 cross-validation on the training part (the paper does not state its regulariser).
 
-Outputs in the collect dir:
-  probe_results.json   score per feature per layer, best layer per feature, chance levels
-  probes.npz           raw-space W (F, L, d) and b (F, L) for the steering scripts
-  probe_heatmap.png    feature x layer score map (paper Fig. 3 analogue)
+Outputs in the collect dir (suffix "" for --pooling all, "_<pooling>" otherwise):
+  probe_results{sfx}.json   score per feature per layer, best layer per feature, chance levels
+  probes{sfx}.npz           raw-space W (F, L, d) and b (F, L) for the steering scripts
+  probe_heatmap{sfx}.png    feature x layer score map (paper Fig. 3 analogue)
 
   python feature_control/scripts/probe.py --run feature_control/logs/pi05_libero_collect
+  python feature_control/scripts/probe.py --run feature_control/logs/smolvla_libero --pooling no_state
 """
 
 from __future__ import annotations
@@ -29,6 +30,14 @@ _REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(_REPO / "src"))
 
 from feature_control.common import BINARY, CONTINUOUS  # noqa: E402
+
+
+def pooling_suffix(pooling: str) -> str:
+    return "" if pooling == "all" else f"_{pooling}"
+
+
+def acts_name(pooling: str, layer: int) -> str:
+    return f"acts_L{layer:02d}.npy" if pooling == "all" else f"acts_{pooling}_L{layer:02d}.npy"
 
 
 def fit_layer(X, labels, train, test, features, scale=False):
@@ -87,10 +96,13 @@ def main():
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--jobs", type=int, default=0, help="parallel layers; 0 = half the CPUs")
     p.add_argument("--scale", action="store_true", help="standardise each dimension before fitting")
+    p.add_argument("--pooling", default="all", help="which collected pooling variant to fit (see hooks.py)")
     args = p.parse_args()
+    sfx = pooling_suffix(args.pooling)
 
     run = Path(args.run)
     meta = json.loads((run / "meta.json").read_text())
+    assert args.pooling in meta.get("poolings", ["all"]), f"pooling {args.pooling} not collected ({meta.get('poolings')})"
     lab = dict(np.load(run / "labels.npz"))
     features = CONTINUOUS + BINARY
     L, d = meta["n_layers"], meta["hidden_dim"]
@@ -109,11 +121,11 @@ def main():
     from joblib import Parallel, delayed
 
     def one(l):
-        X = np.load(run / f"acts_L{l:02d}.npy").astype(np.float32)
+        X = np.load(run / acts_name(args.pooling, l)).astype(np.float32)
         return l, fit_layer(X, lab, train, test, features, scale=args.scale)
 
     n_jobs = args.jobs or max(1, min(L, (os.cpu_count() or 2) // 2))
-    print(f"[probe] fitting {L} layers with {n_jobs} parallel jobs", flush=True)
+    print(f"[probe] pooling '{args.pooling}': fitting {L} layers with {n_jobs} parallel jobs", flush=True)
     results = Parallel(n_jobs=n_jobs, verbose=5)(delayed(one)(l) for l in range(L))
     for l, res in sorted(results, key=lambda t: t[0]):
         for fi, f in enumerate(features):
@@ -131,9 +143,9 @@ def main():
             best[f] = {"layer": l, "score": s, "metric": "accuracy" if f in BINARY else "R2"}
     out = {"features": features, "scores": scores, "best": best, "chance_accuracy": chance,
            "n_train": int(train.sum()), "n_test": int(test.sum()), "test_episodes": test_eps.tolist(),
-           "policy": meta["policy"], "dataset": meta["dataset"]}
-    (run / "probe_results.json").write_text(json.dumps(out, indent=2))
-    np.savez(run / "probes.npz", W=Ws, b=bs, features=np.array(features))
+           "policy": meta["policy"], "dataset": meta["dataset"], "pooling": args.pooling}
+    (run / f"probe_results{sfx}.json").write_text(json.dumps(out, indent=2))
+    np.savez(run / f"probes{sfx}.npz", W=Ws, b=bs, features=np.array(features))
 
     try:
         import matplotlib
@@ -146,7 +158,7 @@ def main():
         ax.set_yticks(range(len(features)), [f + (" (acc)" if f in BINARY else " (R²)") for f in features])
         ax.set_xticks(range(L))
         ax.set_xlabel("layer")
-        ax.set_title(f"Linear observability, {meta['policy']} on {meta['dataset']}")
+        ax.set_title(f"Linear observability, {meta['policy']} on {meta['dataset']} (pooling: {args.pooling})")
         for i in range(len(features)):
             for j in range(L):
                 if not np.isnan(M[i, j]):
@@ -154,15 +166,15 @@ def main():
                             color="white" if M[i, j] < 0.6 else "black")
         fig.colorbar(im, ax=ax, fraction=0.02)
         fig.tight_layout()
-        fig.savefig(run / "probe_heatmap.png", dpi=150)
+        fig.savefig(run / f"probe_heatmap{sfx}.png", dpi=150)
     except Exception as e:  # plotting is optional
         print(f"[probe] heatmap skipped: {e}")
 
-    print("[probe] best layer per feature:")
+    print(f"[probe] best layer per feature (pooling '{args.pooling}'):")
     for f, v in best.items():
         print(f"   {f:14s} layer {v['layer']:2d}  {v['metric']} {v['score']:.3f}"
               + (f"  (chance {chance[f]:.2f})" if f in chance else ""))
-    print(f"[probe] DONE -> {run / 'probe_results.json'}")
+    print(f"[probe] DONE -> {run / f'probe_results{sfx}.json'}")
 
 
 if __name__ == "__main__":

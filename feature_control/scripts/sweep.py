@@ -11,8 +11,12 @@ B) Closed-form controller check (paper Eq. 7, Fig. 5): at a chosen layer, ask fo
    (ii) whether the policy's ACTUAL predicted dz moves into the interval.
 
 Uses held-out-episode frames from probe.py, so observers are evaluated on data they were not fit on.
+--pooling picks the observers fit by `probe.py --pooling <p>`; the shift is then applied to exactly the
+tokens of that pooling (see hooks.py). Steering the LAST layer's output cannot change the actions (its
+output is never read), so it shows ~0 in the sweep and is never used as the controller layer.
 
   python feature_control/scripts/sweep.py --run feature_control/logs/pi05_libero_collect
+  python feature_control/scripts/sweep.py --run feature_control/logs/smolvla_libero --pooling no_state
 """
 
 from __future__ import annotations
@@ -29,7 +33,7 @@ import torch
 _REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(_REPO / "src"))
 
-from feature_control.common import collate, load_policy  # noqa: E402
+from feature_control.common import collate, feature_rename_map, load_policy, rename  # noqa: E402
 from feature_control.hooks import PrefixSteer, Probe, Steer  # noqa: E402
 
 ACTION_DIM = {"dz": 2, "gripper_cmd": 6}
@@ -51,14 +55,16 @@ def main():
     p.add_argument("--tag", default="", help="suffix for the output files")
     p.add_argument("--margin_sd", type=float, default=0.0,
                    help="controller aims this many label-SDs inside the interval (0 = paper's minimal shift)")
+    p.add_argument("--pooling", default="all", help="observer set from probe.py --pooling (all | no_state | images)")
     args = p.parse_args()
+    sfx = "" if args.pooling == "all" else f"_{args.pooling}"
 
     from lerobot.datasets.lerobot_dataset import LeRobotDataset
 
     run = Path(args.run)
     meta = json.loads((run / "meta.json").read_text())
-    res = json.loads((run / "probe_results.json").read_text())
-    pz = np.load(run / "probes.npz")
+    res = json.loads((run / f"probe_results{sfx}.json").read_text())
+    pz = np.load(run / f"probes{sfx}.npz")
     feats = list(pz["features"])
     lab = dict(np.load(run / "labels.npz"))
     L = meta["n_layers"]
@@ -79,6 +85,8 @@ def main():
 
     dtype = args.dtype or meta["dtype"]
     policy, pre, post, cfg = load_policy(meta["policy"], dtype=dtype)
+    rmap = feature_rename_map(cfg, ds.meta.features)
+    items = [rename(it, rmap) for it in items]
     batches = [pre(collate(items[i: i + args.batch])) for i in range(0, len(items), args.batch)]
     gen = torch.Generator(device="cpu").manual_seed(args.seed)
     noises = [torch.randn((len(items[i: i + args.batch]), cfg.chunk_size, cfg.max_action_dim), generator=gen)
@@ -108,7 +116,7 @@ def main():
         for l in layers:
             row = {}
             for a in alphas:
-                h = PrefixSteer(policy, [Steer(probe(f, l), mode="fixed", alpha=a)])
+                h = PrefixSteer(policy, [Steer(probe(f, l), mode="fixed", alpha=a)], pooling=args.pooling)
                 pred = predict()
                 h.remove()
                 row[str(a)] = float((pred[:, dim] - base[:, dim]).mean())
@@ -117,7 +125,13 @@ def main():
                                                           zip(alphas, row.values())), flush=True)
 
     # B) controller (dz)
-    l = args.ctrl_layer if args.ctrl_layer >= 0 else res["best"]["dz"]["layer"]
+    if args.ctrl_layer >= 0:
+        l = args.ctrl_layer
+    else:  # best dz observer among the layers whose output is actually read (not the last one)
+        l = max((sc, i) for i, sc in enumerate(res["scores"]["dz"][: L - 1]) if sc is not None)[1]
+        if l != res["best"]["dz"]["layer"]:
+            print(f"[ctrl] best dz observer is the last layer {res['best']['dz']['layer']} (its output is never "
+                  f"read); using layer {l} instead")
     q10, q90 = np.percentile(lab["dz"], [10, 90])
     margin = args.margin_sd * float(np.std(lab["dz"]))
     tol = 1e-3 * float(np.std(lab["dz"]))  # landing exactly on the boundary counts as inside
@@ -125,7 +139,7 @@ def main():
             "margin": margin}
     for name, lo, hi in [("dz_high", q90, np.inf), ("dz_low", -np.inf, q10)]:
         s = Steer(probe("dz", l), mode="controller", xi_min=lo, xi_max=hi, margin=margin)
-        h = PrefixSteer(policy, [s])
+        h = PrefixSteer(policy, [s], pooling=args.pooling)
         torch.cuda.synchronize()
         t1 = time.time()
         pred = predict()
@@ -148,10 +162,12 @@ def main():
               f"mean dz {base[:, 2].mean():+.4f} -> {pred[:, 2].mean():+.4f}", flush=True)
 
     out = {"n_frames": len(items), "alphas": alphas, "alpha_units": "fraction of ||x_l||", "dtype": dtype,
+           "pooling": args.pooling, "policy": meta["policy"],
            "base_ms_per_frame": base_ms, "sweep": sweep, "controller": ctrl}
-    (run / f"sweep_results{args.tag}.json").write_text(json.dumps(out, indent=2))
+    out_json = run / f"sweep_results{sfx}{args.tag}.json"
+    out_json.write_text(json.dumps(out, indent=2))
     if args.skip_sweep:
-        print(f"[sweep] DONE (controller only) -> {run / f'sweep_results{args.tag}.json'}")
+        print(f"[sweep] DONE (controller only) -> {out_json}")
         return
 
     try:
@@ -166,13 +182,13 @@ def main():
             ax.axhline(0, color="gray", lw=0.5)
             ax.set_xlabel("intervention layer")
             ax.set_ylabel(f"mean Δ predicted {f}")
-            ax.set_title(f"{f}: output sensitivity")
+            ax.set_title(f"{f}: output sensitivity (pooling: {args.pooling})")
         np.atleast_1d(axes)[-1].legend(fontsize=7)
         fig.tight_layout()
-        fig.savefig(run / "sweep.png", dpi=150)
+        fig.savefig(run / f"sweep{sfx}{args.tag}.png", dpi=150)
     except Exception as e:
         print(f"[sweep] plot skipped: {e}")
-    print(f"[sweep] DONE -> {run / 'sweep_results.json'}")
+    print(f"[sweep] DONE -> {out_json}")
 
 
 if __name__ == "__main__":

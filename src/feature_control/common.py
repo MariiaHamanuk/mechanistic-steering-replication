@@ -17,9 +17,13 @@ def load_policy(path: str, device: str = "cuda", dtype: str = "bfloat16"):
 
     cfg = PreTrainedConfig.from_pretrained(path)
     cfg.device = device
-    if hasattr(cfg, "dtype"):
+    if hasattr(cfg, "dtype"):  # pi0 / pi0.5
         cfg.dtype = torch.bfloat16 if dtype == "bfloat16" else torch.float32
     policy = get_policy_class(cfg.type).from_pretrained(path, config=cfg)
+    if not hasattr(cfg, "dtype") and dtype == "float32":
+        # SmolVLA has no dtype option: its VLM is loaded in bf16, the expert/projections in fp32
+        # ("bfloat16" keeps that native mix; casting everything to bf16 would break the fp32 noise input).
+        policy.float()
     policy.to(device).eval()
     pre, post = make_pre_post_processors(
         cfg, pretrained_path=path, preprocessor_overrides={"device_processor": {"device": device}}
@@ -56,6 +60,37 @@ def episode_labels(states: np.ndarray, actions: np.ndarray, horizon: int, grip_t
         "gripper_cmd": (mean_act[:, 6] > 0).astype(np.float32),  # 1 = close
     }
     return {k: np.asarray(v, dtype=np.float32) for k, v in out.items()}
+
+
+def feature_rename_map(cfg, ds_features: dict) -> dict:
+    """Map dataset keys -> policy input keys for the cameras/state the policy expects.
+
+    Empty if the dataset already uses the policy's names (lerobot/libero with pi05_libero/smolvla_libero).
+    Otherwise cameras are paired in sorted order, with a loud warning (check that the main camera maps to
+    the main camera!).
+    """
+    want = {k: f for k, f in cfg.input_features.items()}
+    missing = [k for k in want if k not in ds_features]
+    if not missing:
+        return {}
+    ds_imgs = sorted(k for k in ds_features if k.startswith("observation.images."))
+    pol_imgs = sorted(k for k in want if k.startswith("observation.images."))
+    m = {}
+    if any(k.startswith("observation.images.") for k in missing):
+        if len(ds_imgs) < len(pol_imgs):
+            raise KeyError(f"policy expects cameras {pol_imgs}, dataset has {ds_imgs}")
+        m.update({d: p for d, p in zip(ds_imgs, pol_imgs) if d != p})
+    still = [k for k in missing if k not in m.values()]
+    if still:
+        raise KeyError(f"policy inputs {still} not in dataset features {sorted(ds_features)}")
+    print(f"[features] WARNING: renaming dataset keys -> policy keys: {m}")
+    return m
+
+
+def rename(item: dict, m: dict) -> dict:
+    if not m:
+        return item
+    return {m.get(k, k): v for k, v in item.items()}
 
 
 def collate(items: list[dict]) -> dict:
