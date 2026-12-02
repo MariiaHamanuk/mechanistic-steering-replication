@@ -348,6 +348,10 @@ def main():
     p.add_argument("--dtype", default="", help="model dtype; default: the one used in collect.py")
     p.add_argument("--video_trials", type=int, default=1, help="save videos for the first N trials of each task")
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--no_summary", action="store_true",
+                   help="part of a parallel run: only write episodes (several processes append to one episodes.jsonl)")
+    p.add_argument("--summarize_only", action="store_true",
+                   help="no simulation: summarize the episodes already in <out>/episodes.jsonl (after parallel parts)")
     args = p.parse_args()
 
     run = Path(args.run)
@@ -360,6 +364,11 @@ def main():
     conds = build_conditions(args, pz, feats, lab)
     print(f"[rollout] {len(conds)} conditions: {', '.join(conds)}")
 
+    ep_file = out / "episodes.jsonl"
+    episodes = [json.loads(l) for l in ep_file.read_text().splitlines() if l.strip()] if ep_file.exists() else []
+    if args.summarize_only:
+        return finish(args, out, episodes, conds, sorted({e["task_id"] for e in episodes}), time.time())
+
     ensure_libero_config()
     from libero.libero import benchmark
 
@@ -370,8 +379,6 @@ def main():
     policy, pre, post, cfg = load_policy(meta["policy"], dtype=args.dtype or meta["dtype"])
     adapt = ObsAdapter(cfg, flip=not args.no_flip)
 
-    ep_file = out / "episodes.jsonl"
-    episodes = [json.loads(l) for l in ep_file.read_text().splitlines() if l.strip()] if ep_file.exists() else []
     done_keys = {(e["condition"], e["task_id"], e["trial"]) for e in episodes}
     if episodes:
         print(f"[rollout] resuming: {len(episodes)} episodes already in {ep_file}")
@@ -382,7 +389,8 @@ def main():
                                          for c, s in conds.items()},
         "max_steps": max_steps, "policy": meta["policy"], "provenance": provenance(args)}, indent=2, default=str))
 
-    total = len(task_ids) * args.trials * len(conds)
+    todo = sum((c, t, tr) not in done_keys for t in task_ids for tr in range(args.trials) for c in conds)
+    print(f"[rollout] tasks {task_ids}: {todo} episodes to run")
     t0, n_new = time.time(), 0
     for task_id in task_ids:
         task = suite.get_task(task_id)
@@ -403,22 +411,31 @@ def main():
                     with ep_file.open("a") as f:
                         f.write(json.dumps(ep) + "\n")
                     n_new += 1
-                    left = total - len(episodes)
-                    eta = (time.time() - t0) / n_new * left / 60
+                    eta = (time.time() - t0) / n_new * (todo - n_new) / 60
                     print(f"[rollout] task {task_id} trial {trial} {c:<20} success={ep['success']!s:<5} "
                           f"steps={ep['steps']:3d} mean_dz={ep['mean_dz'] or 0:+.4f} z_max={ep['z_max']:.3f}"
                           + (f" obs_in {ep['xi_inside_before']:.0%}->{ep['xi_inside_after']:.0%}"
                              if "xi_inside_after" in ep else "")
-                          + f" | {len(episodes)}/{total}, ETA {eta:.0f} min", flush=True)
+                          + f" | {n_new}/{todo}, ETA {eta:.0f} min", flush=True)
         finally:
             env.close()
 
+    peak = torch.cuda.max_memory_allocated() / 1e9 if torch.cuda.is_available() else 0.0
+    (out / f"gpu_mem_tasks{'_'.join(map(str, task_ids))}.json").write_text(json.dumps({"peak_gpu_mem_gb": peak}))
+    print(f"[rollout] peak GPU memory of this process: {peak:.1f} GB")
+    if args.no_summary:
+        print(f"[rollout] part done (tasks {task_ids}, {n_new} episodes, {(time.time() - t0) / 60:.1f} min)")
+        return
+    finish(args, out, episodes, conds, task_ids, t0)
+
+
+def finish(args, out: Path, episodes: list[dict], conds: dict, task_ids: list[int], t0: float) -> None:
     summary = summarize(episodes, list(conds))
     write_json_keep_old(out / "summary.json", {"suite": args.suite, "tasks": task_ids, "trials": args.trials,
                                                "conditions": summary, "provenance": provenance(args)})
     print_table(summary)
     plot(summary, out / "rollout.png")
-    print(f"\n[rollout] DONE -> {out}  ({(time.time() - t0) / 60:.1f} min)")
+    print(f"\n[rollout] DONE -> {out}  ({(time.time() - t0) / 60:.1f} min, {len(episodes)} episodes)")
 
 
 if __name__ == "__main__":

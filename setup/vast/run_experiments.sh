@@ -8,6 +8,8 @@
 #   bash setup/vast/run_experiments.sh sweep      # DICT at every alpha in COEFS
 #   bash setup/vast/run_experiments.sh random     # matched random-neuron dicts (random_<DICT>_s<seed>) at RANDOM_COEFS
 #   bash setup/vast/run_experiments.sh mi         # baseline -> sweep -> random -> pack (the whole MI replication)
+#   RUNS="baseline up_10:2" bash setup/vast/run_experiments.sh runs   # given runs in order, then pack
+#       (split work over servers; merge afterwards with libero_experiments/scripts/merge_logs.py)
 #   bash setup/vast/run_experiments.sh pack       # pack all logs into ~/results_<date>.tgz for download
 #
 # Settings (environment variables, all optional):
@@ -89,6 +91,20 @@ random_ctrl() {
   return $failed
 }
 
+runs() {  # RUNS="baseline up_10:2 random_up_10_s0:4" -> run each item in order, then pack
+  [ -n "${RUNS:-}" ] || { echo "Set RUNS, e.g. RUNS=\"baseline up_10:2\""; return 1; }
+  local r failed=0 VIDEO="${VIDEO:-false}"
+  for r in $RUNS; do
+    case "$r" in
+      baseline) baseline || failed=1 ;;
+      *:*) steer "${r%%:*}" "${r##*:}" || failed=1 ;;
+      *) echo "!! bad RUNS item '$r' (use: baseline or dict:coef)"; failed=1 ;;
+    esac
+  done
+  pack
+  return $failed
+}
+
 pack() {
   local out="$HOME/results_$(date +%Y%m%d_%H%M).tgz"
   (cd "$REPO_ROOT" && git rev-parse HEAD > openvla/$LOGS/commit.txt 2>/dev/null || true)
@@ -103,7 +119,8 @@ case "${1:-}" in
   all) smoke && baseline && steer && pack ;;
   sweep) sweep ;;
   random) random_ctrl ;;
+  runs) runs ;;
   mi) baseline; sweep; random_ctrl; pack ;;  # keep going if one run fails; logs say which
   pack) pack ;;
-  *) sed -n '2,22p' "$0"; exit 1 ;;
+  *) sed -n '2,24p' "$0"; exit 1 ;;
 esac

@@ -13,7 +13,8 @@
 #   bash setup/vast/run_feature_control.sh ctrl48         # offline: sweep on CTRL_LAYERS + controller check per layer
 #   bash setup/vast/run_feature_control.sh rollout_smoke  # LIBERO sim: 1 task, 1 trial, 120 steps, baseline + L8 (~5 min)
 #   bash setup/vast/run_feature_control.sh rollout        # LIBERO sim: baseline vs controller on CTRL_LAYERS, all tasks
-#   bash setup/vast/run_feature_control.sh fc2            # ctrl48 -> rollout -> pack
+#   bash setup/vast/run_feature_control.sh rollout_par    # the same, split over PARTS processes on one GPU (faster)
+#   bash setup/vast/run_feature_control.sh fc2            # rollout_par -> ctrl48 -> pack
 #
 # Settings (environment variables, optional):
 #   POLICY=lerobot/pi05_libero  DATASET=lerobot/libero  N_EPISODES=400  STRIDE=10  RUN=pi05_libero
@@ -84,6 +85,41 @@ rollout() {
   # shellcheck disable=SC2046
   python $S/rollout.py $(rollout_args) --layers "$CTRL_LAYERS" --trials "$TRIALS" --tag "_L48_m${MARGIN_SD}" < /dev/null
 }
+# Same as rollout, but PARTS processes on one GPU, each on its own tasks. The GPU is idle most of an episode
+# (the simulator runs on CPU), so this is ~PARTS times faster for the same price. PARTS defaults to what fits
+# in GPU memory, measured by rollout_smoke (max 3).
+auto_parts() {
+  python - "$LOGS/$RUN/rollout_smoke" <<'EOF'
+import glob, json, subprocess, sys
+try:
+    peak = max(json.load(open(f))["peak_gpu_mem_gb"] for f in glob.glob(sys.argv[1] + "/gpu_mem_*.json"))
+    total = float(subprocess.check_output(["nvidia-smi", "--query-gpu=memory.total", "--format=csv,noheader,nounits"]).split()[0]) / 1024
+    print(max(1, min(3, int(total * 0.9 // (peak + 1.5)))))
+except Exception:
+    print(2)
+EOF
+}
+rollout_par() {
+  local parts="${PARTS:-$(auto_parts)}" n_tasks=10 tag="_L48_m${MARGIN_SD}" i groups pids=()
+  [ "$SUITE" = "libero_90" ] && n_tasks=90
+  echo ">>> PARALLEL ROLLOUT in $SUITE: $parts processes, layers $CTRL_LAYERS, $TRIALS trial(s) per task"
+  for i in $(seq 0 $((parts - 1))); do
+    groups="$(python -c "print(','.join(str(t) for t in range($n_tasks) if t % $parts == $i))")"
+    echo "    part $i: tasks $groups -> log $LOGS/$RUN/rollout_part$i.log"
+    # shellcheck disable=SC2046
+    python $S/rollout.py $(rollout_args) --layers "$CTRL_LAYERS" --trials "$TRIALS" --tag "$tag" \
+      --tasks "$groups" --no_summary > "$LOGS/$RUN/rollout_part$i.log" 2>&1 < /dev/null &
+    pids+=($!)
+    sleep 20  # stagger model loading
+  done
+  echo "    progress:  tail -n 2 $LOGS/$RUN/rollout_part*.log"
+  local failed=0 p
+  for p in "${pids[@]}"; do wait "$p" || failed=1; done
+  [ $failed = 0 ] || echo "!! a part failed (see its log). Re-running rollout_par resumes; finished episodes are kept."
+  # shellcheck disable=SC2046
+  python $S/rollout.py $(rollout_args) --layers "$CTRL_LAYERS" --trials "$TRIALS" --tag "$tag" --summarize_only
+  return $failed
+}
 
 pack() {
   local out="$HOME/results_fc_$(date +%Y%m%d_%H%M).tgz"
@@ -100,7 +136,8 @@ case "${1:-}" in
   ctrl48) ctrl48 ;;
   rollout_smoke) rollout_smoke ;;
   rollout) rollout ;;
-  fc2) ctrl48; rollout; pack ;;  # keep going if the offline check fails: the rollout is the main result
+  rollout_par) rollout_par ;;
+  fc2) rollout_par; ctrl48; pack ;;  # main result first; keep going if a step fails
   pack) pack ;;
-  *) sed -n '2,24p' "$0"; exit 1 ;;
+  *) sed -n '2,22p' "$0"; exit 1 ;;
 esac
