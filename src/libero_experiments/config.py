@@ -39,6 +39,7 @@ class LoggingConfig:
     root_dir: str = "logs"
     save_video: bool = True
     save_actions: bool = True
+    save_trajectories: bool = True  # per-episode raw per-step data (trajectories/*.npz), for metrics added later
     measure_norms: bool = True  # log ||alpha v|| / ||x|| for intervention runs
 
 

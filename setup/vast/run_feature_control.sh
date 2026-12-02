@@ -9,8 +9,16 @@
 #   bash setup/vast/run_feature_control.sh all       # collect -> probe -> sweep -> pack
 #   bash setup/vast/run_feature_control.sh pack      # ~/results_fc_<date>.tgz (without the big activation files)
 #
+# Controller on layers 4-8 (needs collect + probe first):
+#   bash setup/vast/run_feature_control.sh ctrl48         # offline: sweep on CTRL_LAYERS + controller check per layer
+#   bash setup/vast/run_feature_control.sh rollout_smoke  # LIBERO sim: 1 task, 1 trial, 120 steps, baseline + L8 (~5 min)
+#   bash setup/vast/run_feature_control.sh rollout        # LIBERO sim: baseline vs controller on CTRL_LAYERS, all tasks
+#   bash setup/vast/run_feature_control.sh fc2            # ctrl48 -> rollout -> pack
+#
 # Settings (environment variables, optional):
 #   POLICY=lerobot/pi05_libero  DATASET=lerobot/libero  N_EPISODES=400  STRIDE=10  RUN=pi05_libero
+#   CTRL_LAYERS=4,5,6,7,8  MARGIN_SD=1.0  SUITE=libero_10  TRIALS=3  TARGETS=dz_high,dz_low
+#   ALPHAS=""  (e.g. "-0.3,0.3": add fixed-shift conditions)  RANDOM_CTRL=0|1  (matched random-direction control)
 set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")"/../.. && pwd)"
@@ -40,6 +48,43 @@ smoke() {
 collect() { python $S/collect.py --policy "$POLICY" --dataset "$DATASET" --n_episodes "$N_EPISODES" --stride "$STRIDE" --out "$LOGS/$RUN"; }
 probe() { python $S/probe.py --run "$LOGS/$RUN"; }
 sweep() { python $S/sweep.py --run "$LOGS/$RUN"; }
+CTRL_LAYERS="${CTRL_LAYERS:-4,5,6,7,8}"
+MARGIN_SD="${MARGIN_SD:-1.0}"
+SUITE="${SUITE:-libero_10}"
+TRIALS="${TRIALS:-3}"
+TARGETS="${TARGETS:-dz_high,dz_low}"
+ALPHAS="${ALPHAS:-}"
+RANDOM_CTRL="${RANDOM_CTRL:-0}"
+
+ctrl48() {
+  echo ">>> OFFLINE on layers $CTRL_LAYERS: output-sensitivity sweep, then the controller check per layer"
+  python $S/sweep.py --run "$LOGS/$RUN" --layers "$CTRL_LAYERS" --tag _L48 || return 1
+  local l failed=0
+  for l in ${CTRL_LAYERS//,/ }; do
+    python $S/sweep.py --run "$LOGS/$RUN" --skip_sweep --ctrl_layer "$l" --margin_sd "$MARGIN_SD" \
+      --tag "_ctrl_L${l}_m${MARGIN_SD}" || failed=1
+  done
+  return $failed
+}
+rollout_args() {
+  local a=(--run "$LOGS/$RUN" --suite "$SUITE" --margin_sd "$MARGIN_SD" --targets="$TARGETS")
+  [ -n "$ALPHAS" ] && a+=(--alphas="$ALPHAS")
+  [ "$RANDOM_CTRL" = "1" ] && a+=(--random_ctrl)
+  echo "${a[@]}"
+}
+# stdin from /dev/null: if LIBERO ever prompts for its config, fail loudly instead of hanging in tmux
+rollout_smoke() {
+  echo ">>> ROLLOUT SMOKE: task 0, 1 trial, 120 steps, baseline + dz_high/dz_low at layer 8"
+  # shellcheck disable=SC2046
+  python $S/rollout.py $(rollout_args) --layers 8 --tasks 0 --trials 1 --max_steps 120 --tag _smoke < /dev/null \
+    && echo ">>> ROLLOUT SMOKE OK (check the video in $LOGS/$RUN/rollout_smoke/videos: the arm should move sensibly)"
+}
+rollout() {
+  echo ">>> ROLLOUT in $SUITE: baseline vs controller on layers $CTRL_LAYERS, $TRIALS trial(s) per task"
+  # shellcheck disable=SC2046
+  python $S/rollout.py $(rollout_args) --layers "$CTRL_LAYERS" --trials "$TRIALS" --tag "_L48_m${MARGIN_SD}" < /dev/null
+}
+
 pack() {
   local out="$HOME/results_fc_$(date +%Y%m%d_%H%M).tgz"
   tar czf "$out" -C "$REPO_ROOT/feature_control" --exclude='acts_L*.npy' logs
@@ -52,6 +97,10 @@ case "${1:-}" in
   probe) probe ;;
   sweep) sweep ;;
   all) collect && probe && sweep && pack ;;
+  ctrl48) ctrl48 ;;
+  rollout_smoke) rollout_smoke ;;
+  rollout) rollout ;;
+  fc2) ctrl48; rollout; pack ;;  # keep going if the offline check fails: the rollout is the main result
   pack) pack ;;
-  *) sed -n '2,14p' "$0"; exit 1 ;;
+  *) sed -n '2,24p' "$0"; exit 1 ;;
 esac

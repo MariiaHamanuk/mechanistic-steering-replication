@@ -2,6 +2,12 @@
 
 from __future__ import annotations
 
+import json
+import shutil
+import sys
+from datetime import datetime
+from pathlib import Path
+
 import numpy as np
 import torch
 
@@ -56,6 +62,34 @@ def episode_labels(states: np.ndarray, actions: np.ndarray, horizon: int, grip_t
         "gripper_cmd": (mean_act[:, 6] > 0).astype(np.float32),  # 1 = close
     }
     return {k: np.asarray(v, dtype=np.float32) for k, v in out.items()}
+
+
+def provenance(args=None) -> dict:
+    """What produced a result file: time, command, CLI args, git commit (+dirty flag), package versions, GPU."""
+    from libero_experiments.experiment_log import git_info, hardware_info, package_versions
+
+    hw = hardware_info()
+    return {
+        "time": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "command": "python " + " ".join(sys.argv),
+        "args": vars(args) if args is not None else None,
+        "git": git_info(),
+        "versions": package_versions(),
+        "gpu": hw.get("gpu"),
+        "where": hw.get("platform"),
+    }
+
+
+def write_json_keep_old(path: Path, data: dict) -> Path:
+    """Write JSON; if the file already exists, first move it to <name>.<its mtime>.json so reruns never lose results."""
+    path = Path(path)
+    if path.exists():
+        stamp = datetime.fromtimestamp(path.stat().st_mtime).strftime("%Y%m%d_%H%M%S")
+        backup = path.with_name(f"{path.stem}.{stamp}{path.suffix}")
+        shutil.move(str(path), str(backup))
+        print(f"[log] previous {path.name} kept as {backup.name}")
+    path.write_text(json.dumps(data, indent=2))
+    return path
 
 
 def collate(items: list[dict]) -> dict:

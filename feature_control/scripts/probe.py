@@ -28,7 +28,7 @@ import numpy as np
 _REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(_REPO / "src"))
 
-from feature_control.common import BINARY, CONTINUOUS  # noqa: E402
+from feature_control.common import BINARY, CONTINUOUS, provenance, write_json_keep_old  # noqa: E402
 
 
 def fit_layer(X, labels, train, test, features, scale=False):
@@ -131,8 +131,8 @@ def main():
             best[f] = {"layer": l, "score": s, "metric": "accuracy" if f in BINARY else "R2"}
     out = {"features": features, "scores": scores, "best": best, "chance_accuracy": chance,
            "n_train": int(train.sum()), "n_test": int(test.sum()), "test_episodes": test_eps.tolist(),
-           "policy": meta["policy"], "dataset": meta["dataset"]}
-    (run / "probe_results.json").write_text(json.dumps(out, indent=2))
+           "policy": meta["policy"], "dataset": meta["dataset"], "provenance": provenance(args)}
+    write_json_keep_old(run / "probe_results.json", out)
     np.savez(run / "probes.npz", W=Ws, b=bs, features=np.array(features))
 
     try:

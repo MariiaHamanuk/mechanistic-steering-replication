@@ -186,7 +186,7 @@ def _run_episodes(cfg, model, processor, cfg_unnorm_key, run_dir, log_file, exp_
                     if cfg.model.family == "openvla":
                         action = invert_gripper_action(action)
 
-                    tracker.add_step(obs["robot0_eef_pos"], action, infer_s)
+                    tracker.add_step(obs["robot0_eef_pos"], action, infer_s, obs=obs)
                     obs, reward, done, info = env.step(action.tolist())
                     current_episode_actions.append(action.tolist())
 
@@ -205,6 +205,12 @@ def _run_episodes(cfg, model, processor, cfg_unnorm_key, run_dir, log_file, exp_
             task_episodes += 1
             total_episodes += 1
             exp_logger.log_episode(tracker.finish(done, obs.get("robot0_eef_pos"), exp_logger.concept))
+            if cfg.logging.save_trajectories:
+                tracker.save_trajectory(
+                    Path(run_dir) / "trajectories" / f"task{task_id:02d}_ep{episode_idx:02d}.npz",
+                    success=done,
+                    final_eef_pos=obs.get("robot0_eef_pos"),
+                )
 
             if task_description not in all_actions_by_task:
                 all_actions_by_task[task_description] = {}

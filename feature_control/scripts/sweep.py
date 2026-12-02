@@ -12,6 +12,13 @@ B) Closed-form controller check (paper Eq. 7, Fig. 5): at a chosen layer, ask fo
 
 Uses held-out-episode frames from probe.py, so observers are evaluated on data they were not fit on.
 
+Controls (not in the paper, required by our protocol):
+  - matched-norm random direction: the same alpha * ||x_l|| shift along a random unit vector, per layer and
+    alpha (--random_dirs vectors, seeded), so a probe-direction effect can be told apart from "any shift
+    of this size moves the actions";
+  - off-target dimensions: the mean change of all 7 action dims is stored, not only the targeted one;
+  - spread: per-frame standard error next to every mean change.
+
   python feature_control/scripts/sweep.py --run feature_control/logs/pi05_libero_collect
 """
 
@@ -29,10 +36,37 @@ import torch
 _REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(_REPO / "src"))
 
-from feature_control.common import collate, load_policy  # noqa: E402
+from feature_control.common import collate, load_policy, provenance, write_json_keep_old  # noqa: E402
 from feature_control.hooks import PrefixSteer, Probe, Steer  # noqa: E402
 
 ACTION_DIM = {"dz": 2, "gripper_cmd": 6}
+ACTION_NAMES = ["dx", "dy", "dz", "droll", "dpitch", "dyaw", "gripper"]
+
+
+def delta_stats(pred: np.ndarray, base: np.ndarray, target_dim: int | None = None) -> dict:
+    """Per-frame change of the predicted chunk-mean action: mean and standard error for every action dim.
+
+    pred, base: (n_frames, action_dim) on the same frames with the same denoising noise.
+    """
+    d = pred - base
+    n = len(d)
+    sem = d.std(axis=0, ddof=1) / np.sqrt(n) if n > 1 else np.full(d.shape[1], np.nan)
+    out = {"mean": d.mean(axis=0).tolist(), "sem": sem.tolist(), "n": n}
+    if target_dim is not None:
+        off = [j for j in range(d.shape[1]) if j != target_dim]
+        out["target_mean"] = float(d[:, target_dim].mean())
+        out["target_sem"] = float(sem[target_dim])
+        # Largest |mean change| among the other dims, relative to the target change (>1: steers something else more)
+        off_max = float(np.max(np.abs(d[:, off].mean(axis=0)))) if off else 0.0
+        out["off_target_max_abs"] = off_max
+        out["off_target_ratio"] = off_max / abs(out["target_mean"]) if out["target_mean"] else None
+    return out
+
+
+def random_unit_vectors(d: int, k: int, seed: int) -> np.ndarray:
+    rng = np.random.default_rng(seed)
+    v = rng.standard_normal((k, d))
+    return v / np.linalg.norm(v, axis=1, keepdims=True)
 
 
 def main():
@@ -51,6 +85,9 @@ def main():
     p.add_argument("--tag", default="", help="suffix for the output files")
     p.add_argument("--margin_sd", type=float, default=0.0,
                    help="controller aims this many label-SDs inside the interval (0 = paper's minimal shift)")
+    p.add_argument("--random_dirs", type=int, default=1,
+                   help="matched-norm random directions per (layer, alpha) as a control; 0 = off. "
+                        "Each one costs one extra pass over the frames.")
     args = p.parse_args()
 
     from lerobot.datasets.lerobot_dataset import LeRobotDataset
@@ -101,20 +138,49 @@ def main():
         kind = "classification" if f == "gripper_cmd" else "regression"
         return Probe(layer=l, feature=f, W=pz["W"][fi, l], b=float(pz["b"][fi, l]), kind=kind)
 
-    # A) sweep
-    sweep = {f: {} for f in sweep_feats}
+    # A0) control: the same-size shift along random directions (independent of the feature)
+    random_ctrl = {}
+    if not args.skip_sweep and args.random_dirs > 0:
+        d = pz["W"].shape[-1]
+        for l in layers:
+            dirs = random_unit_vectors(d, args.random_dirs, seed=args.seed * 1000 + l)
+            random_ctrl[l] = {}
+            for a in alphas:
+                runs = []
+                for r in dirs:
+                    rp = Probe(layer=l, feature="random", W=r, b=0.0, kind="regression")
+                    h = PrefixSteer(policy, [Steer(rp, mode="fixed", alpha=a)])
+                    runs.append(delta_stats(predict(), base))
+                    h.remove()
+                random_ctrl[l][str(a)] = runs
+            print(f"[random] layer {l:2d}: " + " ".join(
+                f"a={a:+.2f}:dz{np.mean([r['mean'][2] for r in random_ctrl[l][str(a)]]):+.4f}" for a in alphas),
+                flush=True)
+
+    # A) sweep along the probe direction
+    sweep = {f: {} for f in sweep_feats}  # mean change of the target dim (same format as before)
+    sweep_detail = {f: {} for f in sweep_feats}  # + spread, all dims, off-target, comparison with random
     for f in ([] if args.skip_sweep else sweep_feats):
         dim = ACTION_DIM[f]
         for l in layers:
-            row = {}
+            row, detail = {}, {}
             for a in alphas:
                 h = PrefixSteer(policy, [Steer(probe(f, l), mode="fixed", alpha=a)])
                 pred = predict()
                 h.remove()
-                row[str(a)] = float((pred[:, dim] - base[:, dim]).mean())
+                st = delta_stats(pred, base, target_dim=dim)
+                if l in random_ctrl:
+                    rand_abs = float(np.mean([abs(r["mean"][dim]) for r in random_ctrl[l][str(a)]]))
+                    st["random_target_mean_abs"] = rand_abs
+                    st["vs_random"] = abs(st["target_mean"]) / rand_abs if rand_abs > 0 else None
+                row[str(a)] = st["target_mean"]
+                detail[str(a)] = st
             sweep[f][l] = row
-            print(f"[sweep] {f} layer {l:2d}: " + " ".join(f"a={a:+.2f}:{v:+.4f}" for a, v in
-                                                          zip(alphas, row.values())), flush=True)
+            sweep_detail[f][l] = detail
+            print(f"[sweep] {f} layer {l:2d}: " + " ".join(
+                f"a={a:+.2f}:{s['target_mean']:+.4f}±{s['target_sem']:.4f}"
+                + (f"(x{s['vs_random']:.1f} rand)" if s.get("vs_random") is not None else "")
+                for a, s in zip(alphas, detail.values())), flush=True)
 
     # B) controller (dz)
     l = args.ctrl_layer if args.ctrl_layer >= 0 else res["best"]["dz"]["layer"]
@@ -141,6 +207,7 @@ def main():
             "pred_dz_mean_steered": float(pred[:, 2].mean()),
             "mean_rel_u_norm": float(np.mean(np.array(s.stats["u_norm"]) / np.array(s.stats["x_norm"]))),
             "overhead_pct": (steer_ms / base_ms - 1) * 100,
+            "delta": delta_stats(pred, base, target_dim=2),
         }
         print(f"[ctrl] {name} @L{l}: observer in-interval {ctrl[name]['observer_inside_before']:.0%} -> "
               f"{ctrl[name]['observer_inside_after']:.0%}; predicted dz in-interval "
@@ -148,8 +215,10 @@ def main():
               f"mean dz {base[:, 2].mean():+.4f} -> {pred[:, 2].mean():+.4f}", flush=True)
 
     out = {"n_frames": len(items), "alphas": alphas, "alpha_units": "fraction of ||x_l||", "dtype": dtype,
-           "base_ms_per_frame": base_ms, "sweep": sweep, "controller": ctrl}
-    (run / f"sweep_results{args.tag}.json").write_text(json.dumps(out, indent=2))
+           "action_dims": ACTION_NAMES, "base_ms_per_frame": base_ms, "sweep": sweep,
+           "sweep_detail": sweep_detail, "random_control": random_ctrl, "controller": ctrl,
+           "provenance": provenance(args)}
+    write_json_keep_old(run / f"sweep_results{args.tag}.json", out)
     if args.skip_sweep:
         print(f"[sweep] DONE (controller only) -> {run / f'sweep_results{args.tag}.json'}")
         return
@@ -163,6 +232,11 @@ def main():
         for ax, f in zip(np.atleast_1d(axes), sweep_feats):
             for a in alphas:
                 ax.plot(layers, [sweep[f][l][str(a)] for l in layers], marker="o", ms=3, label=f"α={a:+g}")
+            if random_ctrl:
+                dim = ACTION_DIM[f]
+                for i, a in enumerate(alphas):
+                    ax.plot(layers, [np.mean([r["mean"][dim] for r in random_ctrl[l][str(a)]]) for l in layers],
+                            ls="--", lw=0.8, color="gray", label="random dir" if i == 0 else None)
             ax.axhline(0, color="gray", lw=0.5)
             ax.set_xlabel("intervention layer")
             ax.set_ylabel(f"mean Δ predicted {f}")
@@ -172,7 +246,7 @@ def main():
         fig.savefig(run / "sweep.png", dpi=150)
     except Exception as e:
         print(f"[sweep] plot skipped: {e}")
-    print(f"[sweep] DONE -> {run / 'sweep_results.json'}")
+    print(f"[sweep] DONE -> {run / f'sweep_results{args.tag}.json'}")
 
 
 if __name__ == "__main__":

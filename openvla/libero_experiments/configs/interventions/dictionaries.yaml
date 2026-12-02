@@ -45,3 +45,39 @@ careful_10_full:
   210950: ['precision', 'attention', 'rig', 'detail', 'precise', 'met', 'careful', 'strict', 'detail', 'accuracy']
   213398: ['careful', 'wis', 'carefully', 'Wis', 'light', 'hes', 'ca', 'accordingly', 'respons', 'care']
   233026: ['controlled', 'control', 'Control', 'Control', 'control', 'контро', 'controls', '控', 'carefully', 'reprodu']
+
+random_up_10_s0:  # random control for up_10: same layers and count per layer, seed 0
+  207507: []  # layer 18, neuron 9363
+  227170: []  # layer 20, neuron 7010
+  236794: []  # layer 21, neuron 5626
+  245144: []  # layer 22, neuron 2968
+  245564: []  # layer 22, neuron 3388
+  254012: []  # layer 23, neuron 828
+  264373: []  # layer 24, neuron 181
+  277129: []  # layer 25, neuron 1929
+  304365: []  # layer 27, neuron 7149
+  306168: []  # layer 27, neuron 8952
+
+random_up_10_s1:  # random control for up_10: same layers and count per layer, seed 1
+  203351: []  # layer 18, neuron 5207
+  225793: []  # layer 20, neuron 5633
+  239481: []  # layer 21, neuron 8313
+  242559: []  # layer 22, neuron 383
+  252637: []  # layer 22, neuron 10461
+  262241: []  # layer 23, neuron 9057
+  274634: []  # layer 24, neuron 10442
+  277944: []  # layer 25, neuron 2744
+  300648: []  # layer 27, neuron 3432
+  306782: []  # layer 27, neuron 9566
+
+random_up_10_s2:  # random control for up_10: same layers and count per layer, seed 2
+  207363: []  # layer 18, neuron 9219
+  223039: []  # layer 20, neuron 2879
+  232371: []  # layer 21, neuron 1203
+  245460: []  # layer 22, neuron 3284
+  246733: []  # layer 22, neuron 4557
+  258151: []  # layer 23, neuron 4967
+  265203: []  # layer 24, neuron 1011
+  278886: []  # layer 25, neuron 3686
+  303822: []  # layer 27, neuron 6606
+  306168: []  # layer 27, neuron 8952

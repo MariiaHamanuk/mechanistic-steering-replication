@@ -4,9 +4,12 @@ For every run this module writes into the run directory:
   run_info.json    - environment / hardware / config metadata (written at start, survives crashes)
   episodes.jsonl   - one JSON line per finished episode (success, steps, speed, jerk, latency, ...)
   progress.json    - live status: episodes done, success so far, elapsed time, ETA, money spent
-  summary.json     - all aggregated metrics + the finished sheet row
+  summary.json     - all aggregated metrics + the finished sheet row; for steering runs also a paired
+                     comparison with the baseline run (same task + init state), see paired_vs_baseline()
   sheet_row.tsv    - the row, ready to paste into the sheet (click a cell in column A, Ctrl+V)
   sheet_row.csv    - same row with the header line (for File -> Import)
+  trajectories/    - per-episode raw per-step data (eef pose, gripper, actions, object positions) so new
+                     metrics (clearance, phases, SAT) can be computed later without re-running the sim
 
 and regenerates, in the logs root, a combined table of all runs:
   experiments_table.tsv / experiments_table.csv
@@ -138,9 +141,69 @@ def wilson_ci(k: int, n: int, z: float = 1.96) -> tuple:
     return (max(0.0, center - half), min(1.0, center + half))
 
 
+def mcnemar_exact_p(b: int, c: int) -> float:
+    """Two-sided exact McNemar test on the discordant pairs (b = only A succeeded, c = only B succeeded)."""
+    n = b + c
+    if n == 0:
+        return 1.0
+    tail = sum(math.comb(n, i) for i in range(min(b, c) + 1)) / 2**n
+    return min(1.0, 2 * tail)
+
+
+# Per-episode metrics compared pairwise between a steering run and its baseline.
+PAIRED_METRICS = ["frac_dz_pos", "frac_dz_neg", "mean_dz", "intent_rate", "mean_speed_mps", "path_efficiency",
+                  "mean_jerk", "steps"]
+
+
+def paired_vs_baseline(episodes: List[Dict[str, Any]], baseline_episodes: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Pair episodes by (task_id, episode_idx): same task and same LIBERO init state, only the intervention differs.
+
+    Returns success-flip counts with an exact McNemar p-value, and for each metric the mean per-pair difference
+    (run - baseline) with a normal-approximation 95% CI.
+    """
+    base = {(e["task_id"], e["episode_idx"]): e for e in baseline_episodes}
+    pairs = [(e, base[(e["task_id"], e["episode_idx"])]) for e in episodes if (e["task_id"], e["episode_idx"]) in base]
+    out: Dict[str, Any] = {"n_pairs": len(pairs)}
+    if not pairs:
+        return out
+    both = sum(1 for r, b in pairs if r["success"] and b["success"])
+    only_base = sum(1 for r, b in pairs if b["success"] and not r["success"])
+    only_run = sum(1 for r, b in pairs if r["success"] and not b["success"])
+    out.update({"both_success": both, "only_baseline_success": only_base, "only_run_success": only_run,
+                "neither": len(pairs) - both - only_base - only_run,
+                "mcnemar_p": mcnemar_exact_p(only_base, only_run), "metrics": {}})
+    for m in PAIRED_METRICS:
+        d = [float(r[m]) - float(b[m]) for r, b in pairs if r.get(m) is not None and b.get(m) is not None]
+        if not d:
+            continue
+        mean = float(np.mean(d))
+        half = 1.96 * float(np.std(d, ddof=1)) / math.sqrt(len(d)) if len(d) > 1 else float("nan")
+        out["metrics"][m] = {"n": len(d), "mean_diff": mean, "ci95": [mean - half, mean + half]}
+    return out
+
+
+def _paired_text(p: Dict[str, Any]) -> str:
+    """One short line for the sheet."""
+    if not p.get("n_pairs"):
+        return ""
+    s = (f"парне порівняння з baseline ({p['n_pairs']} пар): успіх лише в baseline {p['only_baseline_success']}, "
+         f"лише зі steering {p['only_run_success']} (McNemar p={p['mcnemar_p']:.2f})")
+    for m, label in [("frac_dz_pos", "частка кроків dz>0"), ("mean_speed_mps", "швидкість")]:
+        v = p["metrics"].get(m)
+        if v and not math.isnan(v["ci95"][0]):
+            scale, unit = (100, " п.п.") if m.startswith("frac") else (1, " м/с")
+            s += (f"; Δ {label} {scale * v['mean_diff']:+.{1 if scale == 100 else 4}f}{unit} "
+                  f"[{scale * v['ci95'][0]:+.{1 if scale == 100 else 4}f}, {scale * v['ci95'][1]:+.{1 if scale == 100 else 4}f}]")
+    return s
+
+
 def concept_from_dict_name(dict_name: Optional[str]) -> Optional[str]:
     if not dict_name or dict_name == "blank":
         return None
+    # random_up_10_s0 (matched random control for up_10) is scored in the direction of the cluster it matches,
+    # so its intent_rate is directly comparable with up_10's.
+    if dict_name.startswith("random_"):
+        dict_name = dict_name[len("random_"):]
     return dict_name.split("_")[0].lower()
 
 
@@ -241,13 +304,52 @@ class EpisodeTracker:
         self.positions: List[np.ndarray] = []
         self.actions: List[np.ndarray] = []
         self.latencies: List[float] = []
+        self.obs_extra: Dict[str, List[np.ndarray]] = {}
         self.error: Optional[str] = None
         self._t0 = time.time()
 
-    def add_step(self, eef_pos: np.ndarray, action: np.ndarray, latency_s: float) -> None:
+    # Observation keys kept per step (besides eef_pos): robot state, plus every object's world position/orientation.
+    _ROBOT_KEYS = ("robot0_eef_quat", "robot0_gripper_qpos", "robot0_joint_pos")
+
+    @classmethod
+    def _keep_obs_key(cls, key: str) -> bool:
+        if key in cls._ROBOT_KEYS:
+            return True
+        # object world poses, e.g. "akita_black_bowl_1_pos"; skip relative "<obj>_to_robot0_eef_pos" and robot keys
+        return key.endswith(("_pos", "_quat")) and not key.startswith("robot0_") and "_to_robot0" not in key
+
+    def add_step(self, eef_pos: np.ndarray, action: np.ndarray, latency_s: float,
+                 obs: Optional[Dict[str, Any]] = None) -> None:
         self.positions.append(np.asarray(eef_pos, dtype=np.float64).copy())
         self.actions.append(np.asarray(action, dtype=np.float64).copy())
         self.latencies.append(latency_s)
+        if obs is not None:
+            for key, val in obs.items():
+                if not self._keep_obs_key(key):
+                    continue
+                arr = np.asarray(val)
+                if arr.dtype.kind in "fiu" and 0 < arr.size <= 16:
+                    self.obs_extra.setdefault(key, []).append(arr.astype(np.float32).ravel().copy())
+
+    def save_trajectory(self, path: Path, success: bool, final_eef_pos: Optional[np.ndarray] = None) -> None:
+        """Raw per-step data of this episode as a compressed .npz (a few tens of KB)."""
+        data: Dict[str, Any] = {
+            "eef_pos": np.array(self.positions, dtype=np.float32).reshape(-1, 3),
+            "actions": np.array(self.actions, dtype=np.float32) if self.actions else np.zeros((0, 7), np.float32),
+            "latency_s": np.array(self.latencies, dtype=np.float32),
+            "success": np.array(bool(success)),
+            "task_id": np.array(self.task_id),
+            "episode_idx": np.array(self.episode_idx),
+            "control_hz": np.array(CONTROL_HZ),
+        }
+        if final_eef_pos is not None:
+            data["final_eef_pos"] = np.asarray(final_eef_pos, dtype=np.float32)
+        for key, vals in self.obs_extra.items():
+            if len(vals) == len(self.actions) and len({v.shape for v in vals}) == 1:  # skip keys that were not in every step
+                data["obs/" + key] = np.stack(vals)
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(path, **data)
 
     def finish(self, success: bool, final_eef_pos: Optional[np.ndarray], concept: Optional[str]) -> Dict[str, Any]:
         pos = list(self.positions)
@@ -444,6 +546,9 @@ class ExperimentLogger:
             agg["norms"] = norm_summary
 
         baseline = self._find_baseline() if cfg.intervention.enabled else None
+        if baseline:
+            base_eps = _read_jsonl(self.run_dir.parent / baseline["run_id"] / "episodes.jsonl")
+            agg["paired_vs_baseline"] = paired_vs_baseline(self.episodes, base_eps)
         overhead = None
         if cfg.intervention.enabled and baseline and baseline.get("latency_ms") and all_latency:
             overhead = (all_latency - baseline["latency_ms"]) / baseline["latency_ms"] * 100
@@ -527,6 +632,10 @@ class ExperimentLogger:
             anomalies.append("незакомічені зміни в коді")
         if agg["mean_steps"] is not None:
             anomalies.append(f"сер. довжина епізоду {agg['mean_steps']:.0f} кроків")
+        if agg.get("paired_vs_baseline"):
+            paired = _paired_text(agg["paired_vs_baseline"])
+            if paired:
+                anomalies.append(paired)
         if m.get("notes"):
             anomalies.append(m["notes"])
 
@@ -621,6 +730,13 @@ class ExperimentLogger:
 
 
 # ----------------------------------------------------------------------------- tables
+
+
+def _read_jsonl(path: Path) -> List[Dict[str, Any]]:
+    try:
+        return [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
+    except OSError:
+        return []
 
 
 def _cfg_to_dict(cfg: Any) -> Dict[str, Any]:

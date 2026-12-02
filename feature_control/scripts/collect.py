@@ -24,7 +24,7 @@ import torch
 _REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(_REPO / "src"))
 
-from feature_control.common import FEATURES, collate, episode_labels, load_policy  # noqa: E402
+from feature_control.common import FEATURES, collate, episode_labels, load_policy, provenance  # noqa: E402
 from feature_control.hooks import PrefixTap  # noqa: E402
 
 
@@ -126,6 +126,7 @@ def main():
         "peak_gpu_mem_gb": torch.cuda.max_memory_allocated() / 1e9,
         "gpu": torch.cuda.get_device_name(0), "wall_min": (time.time() - t0) / 60,
         "seed": args.seed,
+        "provenance": provenance(args),
     }
     (out / "meta.json").write_text(json.dumps(meta, indent=2))
     print(f"[collect] DONE: {len(keep)} frames x {len(acts)} layers -> {out}  ({meta['wall_min']:.1f} min)")

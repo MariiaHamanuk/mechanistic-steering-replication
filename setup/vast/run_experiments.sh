@@ -5,12 +5,18 @@
 #   bash setup/vast/run_experiments.sh baseline   # no intervention (control)
 #   bash setup/vast/run_experiments.sh steer      # intervention DICT with coefficient COEF
 #   bash setup/vast/run_experiments.sh all        # smoke -> baseline -> steer
+#   bash setup/vast/run_experiments.sh sweep      # DICT at every alpha in COEFS
+#   bash setup/vast/run_experiments.sh random     # matched random-neuron dicts (random_<DICT>_s<seed>) at RANDOM_COEFS
+#   bash setup/vast/run_experiments.sh mi         # baseline -> sweep -> random -> pack (the whole MI replication)
 #   bash setup/vast/run_experiments.sh pack       # pack all logs into ~/results_<date>.tgz for download
 #
 # Settings (environment variables, all optional):
 #   EXP_AUTHOR="Mariia"  EXP_PRICE_PER_HOUR=0.40   -> written to the sheet row; price enables live $ estimate
 #   DICT=up_10  COEF=4.0  TRIALS=1                 -> intervention dict, alpha, trials per task (10 tasks each)
+#   COEFS="1 2 4 8"  RANDOM_COEFS="4"  RANDOM_SEEDS="0 1 2"   -> alpha grid for sweep / random
+#   VIDEO=true|false                               -> save episode videos (default: on for steer, off for sweep/random)
 #   EXP_GOAL="..."                                 -> hypothesis text for the sheet
+# Use the same TRIALS for baseline, sweep and random: runs are paired with the baseline by (task, init state).
 set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")"/../.. && pwd)"
@@ -28,6 +34,9 @@ CFG=libero_experiments/configs/runs/example_run.yaml
 DICT="${DICT:-up_10}"
 COEF="${COEF:-4.0}"
 TRIALS="${TRIALS:-1}"
+COEFS="${COEFS:-1 2 4 8}"
+RANDOM_COEFS="${RANDOM_COEFS:-4}"
+RANDOM_SEEDS="${RANDOM_SEEDS:-0 1 2}"
 LOGS="libero_experiments/logs"
 
 run_eval() {
@@ -46,11 +55,38 @@ baseline() {
     --goal "${EXP_GOAL:-Baseline: success rate OpenVLA на libero_10 без втручання}"
 }
 
-steer() {
-  echo ">>> STEERING dict=$DICT coef=$COEF, $TRIALS trial(s) per task"
-  run_eval --override intervention.enabled=true --override intervention.dict_name="$DICT" \
-    --override intervention.coef="$COEF" --override env.num_trials_per_task="$TRIALS" \
-    --goal "${EXP_GOAL:-Чи змінює кластер $DICT (α=$COEF) поведінку робота у відповідному напрямку}"
+steer() {  # $1 = dict (default DICT), $2 = coef (default COEF), $3 = goal text (optional)
+  local dict="${1:-$DICT}" coef="${2:-$COEF}"
+  echo ">>> STEERING dict=$dict coef=$coef, $TRIALS trial(s) per task"
+  run_eval --override intervention.enabled=true --override intervention.dict_name="$dict" \
+    --override intervention.coef="$coef" --override env.num_trials_per_task="$TRIALS" \
+    --override logging.save_video="${VIDEO:-true}" \
+    --goal "${3:-${EXP_GOAL:-Чи змінює кластер $dict (α=$coef) поведінку робота у відповідному напрямку}}"
+}
+
+sweep() {
+  echo ">>> ALPHA SWEEP dict=$DICT coefs=[$COEFS], $TRIALS trial(s) per task"
+  local c failed=0 VIDEO="${VIDEO:-false}"  # many runs: no videos unless VIDEO=true
+  for c in $COEFS; do
+    steer "$DICT" "$c" "α-sweep: як $DICT (α=$c) змінює поведінку і success rate" || failed=1
+  done
+  return $failed
+}
+
+random_ctrl() {
+  echo ">>> RANDOM-NEURON CONTROL for $DICT: seeds [$RANDOM_SEEDS], coefs [$RANDOM_COEFS]"
+  local seeds_csv s c failed=0 VIDEO="${VIDEO:-false}"
+  seeds_csv="$(echo $RANDOM_SEEDS | tr ' ' ',')"
+  # Adds missing random_<DICT>_s<seed> dicts (existing ones are kept, so the neurons stay fixed across runs).
+  python libero_experiments/scripts/make_random_dicts.py --source "$DICT" --seeds "$seeds_csv" || return 1
+  for c in $RANDOM_COEFS; do
+    for s in $RANDOM_SEEDS; do
+      steer "random_${DICT}_s$s" "$c" \
+        "Контроль: випадкові нейрони з тих самих шарів, що й $DICT (seed $s, α=$c), мають давати менший ефект" \
+        || failed=1
+    done
+  done
+  return $failed
 }
 
 pack() {
@@ -65,6 +101,9 @@ case "${1:-}" in
   baseline) baseline ;;
   steer) steer ;;
   all) smoke && baseline && steer && pack ;;
+  sweep) sweep ;;
+  random) random_ctrl ;;
+  mi) baseline; sweep; random_ctrl; pack ;;  # keep going if one run fails; logs say which
   pack) pack ;;
-  *) sed -n '2,15p' "$0"; exit 1 ;;
+  *) sed -n '2,22p' "$0"; exit 1 ;;
 esac
