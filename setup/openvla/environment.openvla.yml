@@ -29,7 +29,8 @@ dependencies:
       - huggingface_hub
       - tensorflow==2.16.1
       - tensorflow-datasets
-      - libero
+      # LIBERO itself is installed editable from GitHub by setup/vast/setup_vast.sh (0.1.0). The PyPI `libero`
+      # package now resolves to a release that conflicts with robosuite 1.4 / mujoco 2.3.7, so it is not listed.
       - robosuite==1.4.0
       - imageio[ffmpeg]
       - bddl==1.0.1
