@@ -1,0 +1,882 @@
+Using env 'lerobot': /venv/lerobot/bin/python
+>>> MODEL=smolvla POLICY=HuggingFaceVLA/smolvla_libero DATASET=lerobot/libero RUN=smolvla_libero POOLINGS=all,no_state,images
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 633.39it/s]
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 804.89it/s]
+Fetching 318 files:   0%|          | 0/318 [00:00<?, ?it/s]Fetching 318 files:   0%|          | 1/318 [00:00<02:45,  1.92it/s]Fetching 318 files:   3%|▎         | 9/318 [00:00<00:28, 10.92it/s]Fetching 318 files:   5%|▍         | 15/318 [00:01<00:16, 18.23it/s]Fetching 318 files:   6%|▌         | 19/318 [00:01<00:17, 16.98it/s]Fetching 318 files:   7%|▋         | 22/318 [00:01<00:17, 17.28it/s]Fetching 318 files:   8%|▊         | 26/318 [00:01<00:14, 19.74it/s]Fetching 318 files:   9%|▉         | 29/318 [00:01<00:13, 20.88it/s]Fetching 318 files:  10%|█         | 32/318 [00:01<00:14, 19.28it/s]Fetching 318 files:  11%|█         | 35/318 [00:02<00:13, 21.31it/s]Fetching 318 files:  12%|█▏        | 38/318 [00:02<00:13, 20.15it/s]Fetching 318 files:  13%|█▎        | 41/318 [00:02<00:14, 19.14it/s]Fetching 318 files:  14%|█▍        | 44/318 [00:02<00:13, 20.87it/s]Fetching 318 files:  15%|█▍        | 47/318 [00:02<00:15, 17.83it/s]Fetching 318 files:  16%|█▌        | 51/318 [00:02<00:12, 20.93it/s]Fetching 318 files:  17%|█▋        | 55/318 [00:03<00:13, 20.03it/s]Fetching 318 files:  18%|█▊        | 58/318 [00:03<00:12, 21.42it/s]Fetching 318 files:  19%|█▉        | 61/318 [00:03<00:12, 20.50it/s]Fetching 318 files:  20%|██        | 64/318 [00:03<00:11, 21.66it/s]Fetching 318 files:  21%|██        | 67/318 [00:03<00:11, 22.16it/s]Fetching 318 files:  22%|██▏       | 70/318 [00:03<00:11, 21.43it/s]Fetching 318 files:  23%|██▎       | 73/318 [00:03<00:11, 21.29it/s]Fetching 318 files:  24%|██▍       | 77/318 [00:04<00:11, 20.78it/s]Fetching 318 files:  25%|██▌       | 81/318 [00:04<00:10, 23.08it/s]Fetching 318 files:  27%|██▋       | 86/318 [00:04<00:10, 23.02it/s]Fetching 318 files:  28%|██▊       | 90/318 [00:04<00:09, 24.13it/s]Fetching 318 files:  30%|██▉       | 94/318 [00:04<00:09, 22.77it/s]Fetching 318 files:  31%|███       | 97/318 [00:04<00:10, 20.70it/s]Fetching 318 files:  31%|███▏      | 100/318 [00:05<00:10, 21.67it/s]Fetching 318 files:  32%|███▏      | 103/318 [00:05<00:10, 20.31it/s]Fetching 318 files:  33%|███▎      | 106/318 [00:05<00:10, 20.90it/s]Fetching 318 files:  34%|███▍      | 109/318 [00:05<00:09, 21.47it/s]Fetching 318 files:  35%|███▌      | 112/318 [00:05<00:11, 18.20it/s]Fetching 318 files:  36%|███▋      | 116/318 [00:05<00:09, 21.11it/s]Fetching 318 files:  38%|███▊      | 120/318 [00:06<00:09, 20.07it/s]Fetching 318 files:  39%|███▉      | 125/318 [00:06<00:08, 23.44it/s]Fetching 318 files:  40%|████      | 128/318 [00:06<00:07, 24.60it/s]Fetching 318 files:  41%|████      | 131/318 [00:06<00:09, 20.27it/s]Fetching 318 files:  42%|████▏     | 134/318 [00:06<00:08, 21.77it/s]Fetching 318 files:  43%|████▎     | 137/318 [00:06<00:08, 21.51it/s]Fetching 318 files:  44%|████▍     | 140/318 [00:07<00:09, 19.66it/s]Fetching 318 files:  45%|████▍     | 143/318 [00:07<00:08, 21.74it/s]Fetching 318 files:  46%|████▌     | 146/318 [00:07<00:08, 19.80it/s]Fetching 318 files:  47%|████▋     | 149/318 [00:07<00:08, 20.39it/s]Fetching 318 files:  48%|████▊     | 153/318 [00:07<00:07, 22.94it/s]Fetching 318 files:  49%|████▉     | 156/318 [00:07<00:07, 21.61it/s]Fetching 318 files:  50%|█████     | 160/318 [00:07<00:06, 25.26it/s]Fetching 318 files:  51%|█████▏    | 163/318 [00:08<00:06, 23.27it/s]Fetching 318 files:  52%|█████▏    | 166/318 [00:08<00:06, 22.92it/s]Fetching 318 files:  53%|█████▎    | 169/318 [00:08<00:06, 22.45it/s]Fetching 318 files:  54%|█████▍    | 172/318 [00:08<00:06, 21.20it/s]Fetching 318 files:  55%|█████▌    | 176/318 [00:08<00:05, 23.91it/s]Fetching 318 files:  56%|█████▋    | 179/318 [00:08<00:05, 24.15it/s]Fetching 318 files:  57%|█████▋    | 182/318 [00:08<00:05, 22.89it/s]Fetching 318 files:  58%|█████▊    | 185/318 [00:09<00:06, 22.14it/s]Fetching 318 files:  59%|█████▉    | 188/318 [00:09<00:05, 21.77it/s]Fetching 318 files:  60%|██████    | 192/318 [00:09<00:05, 24.10it/s]Fetching 318 files:  61%|██████▏   | 195/318 [00:09<00:05, 23.46it/s]Fetching 318 files:  62%|██████▏   | 198/318 [00:09<00:05, 23.89it/s]Fetching 318 files:  63%|██████▎   | 201/318 [00:09<00:05, 21.86it/s]Fetching 318 files:  64%|██████▍   | 204/318 [00:09<00:05, 22.06it/s]Fetching 318 files:  65%|██████▌   | 207/318 [00:09<00:04, 23.27it/s]Fetching 318 files:  66%|██████▋   | 211/318 [00:10<00:04, 22.83it/s]Fetching 318 files:  67%|██████▋   | 214/318 [00:10<00:04, 23.42it/s]Fetching 318 files:  68%|██████▊   | 217/318 [00:10<00:04, 24.74it/s]Fetching 318 files:  69%|██████▉   | 220/318 [00:10<00:04, 22.01it/s]Fetching 318 files:  70%|███████   | 223/318 [00:10<00:04, 21.19it/s]Fetching 318 files:  71%|███████▏  | 227/318 [00:10<00:04, 22.11it/s]Fetching 318 files:  72%|███████▏  | 230/318 [00:10<00:04, 21.49it/s]Fetching 318 files:  74%|███████▎  | 234/318 [00:11<00:03, 24.07it/s]Fetching 318 files:  75%|███████▍  | 237/318 [00:11<00:03, 24.02it/s]Fetching 318 files:  75%|███████▌  | 240/318 [00:11<00:03, 20.12it/s]Fetching 318 files:  77%|███████▋  | 244/318 [00:11<00:03, 22.71it/s]Fetching 318 files:  78%|███████▊  | 247/318 [00:11<00:03, 23.01it/s]Fetching 318 files:  79%|███████▊  | 250/318 [00:13<00:11,  5.99it/s]Fetching 318 files:  80%|███████▉  | 253/318 [00:13<00:08,  7.70it/s]Fetching 318 files:  81%|████████  | 256/318 [00:13<00:08,  7.46it/s]Fetching 318 files:  81%|████████  | 258/318 [00:14<00:08,  6.94it/s]Fetching 318 files:  82%|████████▏ | 261/318 [00:14<00:06,  8.15it/s]Fetching 318 files:  83%|████████▎ | 263/318 [00:14<00:07,  7.57it/s]Fetching 318 files:  83%|████████▎ | 265/318 [00:14<00:05,  8.87it/s]Fetching 318 files:  84%|████████▍ | 267/318 [00:15<00:07,  7.03it/s]Fetching 318 files:  85%|████████▍ | 269/318 [00:15<00:06,  7.74it/s]Fetching 318 files:  85%|████████▌ | 271/318 [00:15<00:07,  5.89it/s]Fetching 318 files:  86%|████████▌ | 272/318 [00:16<00:07,  6.06it/s]Fetching 318 files:  86%|████████▋ | 275/318 [00:16<00:04,  8.82it/s]Fetching 318 files:  87%|████████▋ | 277/318 [00:16<00:04, 10.16it/s]Fetching 318 files:  88%|████████▊ | 279/318 [00:16<00:05,  6.66it/s]Fetching 318 files:  88%|████████▊ | 281/318 [00:17<00:05,  6.69it/s]Fetching 318 files:  89%|████████▉ | 283/318 [00:17<00:04,  7.83it/s]Fetching 318 files:  90%|████████▉ | 285/318 [00:17<00:04,  7.50it/s]Fetching 318 files:  90%|████████▉ | 286/318 [00:18<00:06,  4.71it/s]Fetching 318 files:  92%|█████████▏| 292/318 [00:18<00:03,  8.62it/s]Fetching 318 files:  92%|█████████▏| 294/318 [00:19<00:03,  6.79it/s]Fetching 318 files:  94%|█████████▎| 298/318 [00:19<00:02,  8.29it/s]Fetching 318 files:  95%|█████████▍| 301/318 [00:19<00:01,  9.06it/s]Fetching 318 files:  95%|█████████▌| 303/318 [00:20<00:02,  7.20it/s]Fetching 318 files:  96%|█████████▌| 305/318 [00:20<00:01,  7.52it/s]Fetching 318 files:  96%|█████████▌| 306/318 [00:20<00:01,  6.74it/s]Fetching 318 files:  97%|█████████▋| 309/318 [00:20<00:01,  8.93it/s]Fetching 318 files:  98%|█████████▊| 311/318 [00:21<00:01,  6.87it/s]Fetching 318 files:  98%|█████████▊| 313/318 [00:21<00:00,  6.72it/s]Fetching 318 files:  99%|█████████▉| 316/318 [00:21<00:00,  6.59it/s]Fetching 318 files: 100%|██████████| 318/318 [00:22<00:00,  7.60it/s]Fetching 318 files: 100%|██████████| 318/318 [00:22<00:00, 14.38it/s]
+[collect] 400 episodes, 64277 frames loaded in 24s
+Loading  HuggingFaceTB/SmolVLM2-500M-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:  65%|██████▍   | 317/489 [00:00<00:00, 3164.95it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 3584.37it/s]
+[collect] policy inputs: ['observation.images.image', 'observation.images.image2', 'observation.state']; dataset cameras: ['observation.images.image', 'observation.images.image2']
+[collect] smolvla: 32 VLM layers, VLM weights torch.bfloat16, 605M params total, manual layer loop: True, chunk_size 50
+[collect] 6599 frames to run (stride 10), label horizon 50
+[collect] prefix layout (batch 0): {'n_tokens': 143, 'n_image': 128, 'n_lang': 14, 'n_state': 1, 'segments': True, 'valid_tokens_mean': 143.0, 'valid_image_tokens_mean': 128.0}; hidden dim 960
+[collect] 16/6599 frames, 81 ms/frame inference, elapsed 1.3 min
+[collect] 336/6599 frames, 41 ms/frame inference, elapsed 1.6 min
+[collect] 656/6599 frames, 40 ms/frame inference, elapsed 1.9 min
+[collect] 976/6599 frames, 40 ms/frame inference, elapsed 2.2 min
+[collect] 1296/6599 frames, 40 ms/frame inference, elapsed 2.4 min
+[collect] 1616/6599 frames, 40 ms/frame inference, elapsed 2.7 min
+[collect] 1936/6599 frames, 40 ms/frame inference, elapsed 3.0 min
+[collect] 2256/6599 frames, 39 ms/frame inference, elapsed 3.3 min
+[collect] 2576/6599 frames, 39 ms/frame inference, elapsed 3.5 min
+[collect] 2896/6599 frames, 39 ms/frame inference, elapsed 3.8 min
+[collect] 3216/6599 frames, 39 ms/frame inference, elapsed 4.1 min
+[collect] 3536/6599 frames, 39 ms/frame inference, elapsed 4.4 min
+[collect] 3856/6599 frames, 39 ms/frame inference, elapsed 4.6 min
+[collect] 4176/6599 frames, 39 ms/frame inference, elapsed 4.9 min
+[collect] 4496/6599 frames, 39 ms/frame inference, elapsed 5.2 min
+[collect] 4816/6599 frames, 39 ms/frame inference, elapsed 5.5 min
+[collect] 5136/6599 frames, 39 ms/frame inference, elapsed 5.8 min
+[collect] 5456/6599 frames, 39 ms/frame inference, elapsed 6.0 min
+[collect] 5776/6599 frames, 39 ms/frame inference, elapsed 6.3 min
+[collect] 6096/6599 frames, 39 ms/frame inference, elapsed 6.6 min
+[collect] 6416/6599 frames, 39 ms/frame inference, elapsed 6.9 min
+[collect] DONE: 6599 frames x 32 layers -> feature_control/logs/smolvla_libero  (7.0 min)
+[probe] 5933 train / 666 test frames (40 held-out episodes)
+[probe] pooling 'all': fitting 32 layers with 32 parallel jobs
+[Parallel(n_jobs=32)]: Using backend LokyBackend with 32 concurrent workers.
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+  warnings.warn(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+  warnings.warn(
+Using env 'lerobot': /venv/lerobot/bin/python
+>>> MODEL=smolvla POLICY=HuggingFaceVLA/smolvla_libero DATASET=lerobot/libero RUN=smolvla_libero POOLINGS=all,no_state,images
+[probe] 5933 train / 666 test frames (40 held-out episodes)
+[probe] pooling 'all': fitting 32 layers with 32 parallel jobs
+[Parallel(n_jobs=32)]: Using backend LokyBackend with 32 concurrent workers.
+[Parallel(n_jobs=32)]: Done   4 out of  32 | elapsed:  8.1min remaining: 56.7min
+[Parallel(n_jobs=32)]: Done  11 out of  32 | elapsed:  8.7min remaining: 16.6min
+[Parallel(n_jobs=32)]: Done  18 out of  32 | elapsed:  9.3min remaining:  7.2min
+[Parallel(n_jobs=32)]: Done  25 out of  32 | elapsed:  9.5min remaining:  2.7min
+[Parallel(n_jobs=32)]: Done  32 out of  32 | elapsed:  9.6min finished
+[probe] layer  0 (576s): x=0.83 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.50 dy=0.60 dz=0.61 droll=0.26 dpitch=0.36 dyaw=0.40 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer  1 (576s): x=0.83 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.50 dy=0.60 dz=0.62 droll=0.26 dpitch=0.36 dyaw=0.40 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer  2 (576s): x=0.83 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.51 dy=0.60 dz=0.62 droll=0.26 dpitch=0.36 dyaw=0.40 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer  3 (576s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.51 dy=0.60 dz=0.62 droll=0.26 dpitch=0.36 dyaw=0.41 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer  4 (576s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.51 dy=0.60 dz=0.62 droll=0.26 dpitch=0.36 dyaw=0.41 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer  5 (576s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.50 dy=0.60 dz=0.62 droll=0.26 dpitch=0.36 dyaw=0.42 gripper_state=0.93 gripper_cmd=0.84
+[probe] layer  6 (576s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.50 dy=0.60 dz=0.62 droll=0.26 dpitch=0.36 dyaw=0.42 gripper_state=0.93 gripper_cmd=0.83
+[probe] layer  7 (576s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.50 dy=0.60 dz=0.62 droll=0.26 dpitch=0.36 dyaw=0.42 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer  8 (576s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.50 dy=0.60 dz=0.62 droll=0.26 dpitch=0.36 dyaw=0.42 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer  9 (576s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.82 dx=0.50 dy=0.60 dz=0.62 droll=0.27 dpitch=0.36 dyaw=0.42 gripper_state=0.94 gripper_cmd=0.85
+[probe] layer 10 (576s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.82 dx=0.51 dy=0.60 dz=0.62 droll=0.27 dpitch=0.36 dyaw=0.42 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer 11 (576s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.82 dx=0.51 dy=0.60 dz=0.62 droll=0.27 dpitch=0.36 dyaw=0.42 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer 12 (576s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.82 dx=0.51 dy=0.60 dz=0.62 droll=0.27 dpitch=0.37 dyaw=0.42 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 13 (576s): x=0.84 y=0.89 z=0.99 roll=0.11 pitch=0.82 yaw=0.82 dx=0.51 dy=0.60 dz=0.62 droll=0.27 dpitch=0.37 dyaw=0.42 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer 14 (576s): x=0.84 y=0.89 z=0.99 roll=0.11 pitch=0.82 yaw=0.82 dx=0.51 dy=0.60 dz=0.62 droll=0.27 dpitch=0.37 dyaw=0.42 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 15 (576s): x=0.84 y=0.89 z=0.99 roll=0.11 pitch=0.82 yaw=0.82 dx=0.51 dy=0.60 dz=0.62 droll=0.27 dpitch=0.36 dyaw=0.42 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 16 (576s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.82 dx=0.51 dy=0.60 dz=0.62 droll=0.27 dpitch=0.37 dyaw=0.43 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 17 (576s): x=0.84 y=0.89 z=0.99 roll=0.11 pitch=0.82 yaw=0.82 dx=0.51 dy=0.60 dz=0.62 droll=0.28 dpitch=0.37 dyaw=0.43 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer 18 (576s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.82 dx=0.52 dy=0.60 dz=0.62 droll=0.25 dpitch=0.37 dyaw=0.43 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer 19 (576s): x=0.84 y=0.89 z=0.99 roll=0.11 pitch=0.82 yaw=0.82 dx=0.52 dy=0.61 dz=0.62 droll=0.25 dpitch=0.37 dyaw=0.43 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 20 (576s): x=0.83 y=0.89 z=0.99 roll=0.11 pitch=0.82 yaw=0.81 dx=0.51 dy=0.60 dz=0.62 droll=0.28 dpitch=0.37 dyaw=0.44 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 21 (576s): x=0.83 y=0.89 z=0.99 roll=0.11 pitch=0.82 yaw=0.81 dx=0.52 dy=0.60 dz=0.62 droll=0.29 dpitch=0.37 dyaw=0.44 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 22 (576s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.52 dy=0.60 dz=0.62 droll=0.29 dpitch=0.37 dyaw=0.44 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 23 (576s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.52 dy=0.61 dz=0.62 droll=0.30 dpitch=0.37 dyaw=0.44 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 24 (576s): x=0.84 y=0.89 z=0.99 roll=0.11 pitch=0.82 yaw=0.81 dx=0.52 dy=0.60 dz=0.62 droll=0.30 dpitch=0.37 dyaw=0.44 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 25 (576s): x=0.84 y=0.89 z=0.99 roll=0.11 pitch=0.82 yaw=0.81 dx=0.51 dy=0.61 dz=0.63 droll=0.29 dpitch=0.37 dyaw=0.45 gripper_state=0.93 gripper_cmd=0.83
+[probe] layer 26 (576s): x=0.84 y=0.89 z=0.99 roll=0.11 pitch=0.82 yaw=0.82 dx=0.51 dy=0.61 dz=0.63 droll=0.30 dpitch=0.38 dyaw=0.46 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 27 (576s): x=0.84 y=0.89 z=0.99 roll=0.11 pitch=0.83 yaw=0.82 dx=0.51 dy=0.61 dz=0.63 droll=0.30 dpitch=0.38 dyaw=0.45 gripper_state=0.94 gripper_cmd=0.82
+[probe] layer 28 (576s): x=0.84 y=0.89 z=0.99 roll=0.11 pitch=0.83 yaw=0.82 dx=0.52 dy=0.62 dz=0.63 droll=0.30 dpitch=0.37 dyaw=0.46 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 29 (576s): x=0.84 y=0.89 z=0.99 roll=0.11 pitch=0.83 yaw=0.83 dx=0.52 dy=0.62 dz=0.63 droll=0.30 dpitch=0.37 dyaw=0.45 gripper_state=0.94 gripper_cmd=0.82
+[probe] layer 30 (576s): x=0.84 y=0.89 z=0.99 roll=0.12 pitch=0.83 yaw=0.83 dx=0.52 dy=0.62 dz=0.63 droll=0.30 dpitch=0.36 dyaw=0.45 gripper_state=0.93 gripper_cmd=0.83
+[probe] layer 31 (576s): x=0.84 y=0.89 z=0.99 roll=0.12 pitch=0.83 yaw=0.83 dx=0.50 dy=0.63 dz=0.64 droll=0.30 dpitch=0.36 dyaw=0.45 gripper_state=0.94 gripper_cmd=0.83
+[probe] best layer per feature (pooling 'all'):
+   x              layer 30  R2 0.844
+   y              layer 31  R2 0.891
+   z              layer 31  R2 0.987
+   roll           layer 31  R2 0.124
+   pitch          layer 31  R2 0.832
+   yaw            layer 30  R2 0.831
+   dx             layer 29  R2 0.521
+   dy             layer 31  R2 0.629
+   dz             layer 31  R2 0.639
+   droll          layer 28  R2 0.303
+   dpitch         layer 27  R2 0.379
+   dyaw           layer 28  R2 0.459
+   gripper_state  layer 28  accuracy 0.943  (chance 0.67)
+   gripper_cmd    layer  9  accuracy 0.845  (chance 0.52)
+[probe] DONE -> feature_control/logs/smolvla_libero/probe_results.json
+[probe] 5933 train / 666 test frames (40 held-out episodes)
+[probe] pooling 'no_state': fitting 32 layers with 32 parallel jobs
+[Parallel(n_jobs=32)]: Using backend LokyBackend with 32 concurrent workers.
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 3000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=3000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 3000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=3000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[Parallel(n_jobs=32)]: Done   4 out of  32 | elapsed:  8.7min remaining: 60.8min
+[Parallel(n_jobs=32)]: Done  11 out of  32 | elapsed:  9.2min remaining: 17.5min
+[Parallel(n_jobs=32)]: Done  18 out of  32 | elapsed:  9.5min remaining:  7.4min
+[Parallel(n_jobs=32)]: Done  25 out of  32 | elapsed:  9.8min remaining:  2.7min
+[Parallel(n_jobs=32)]: Done  32 out of  32 | elapsed: 10.1min finished
+[probe] layer  0 (604s): x=0.83 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.50 dy=0.60 dz=0.61 droll=0.26 dpitch=0.36 dyaw=0.40 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer  1 (604s): x=0.83 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.50 dy=0.60 dz=0.62 droll=0.26 dpitch=0.36 dyaw=0.40 gripper_state=0.93 gripper_cmd=0.84
+[probe] layer  2 (604s): x=0.83 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.51 dy=0.60 dz=0.62 droll=0.26 dpitch=0.36 dyaw=0.40 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer  3 (604s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.51 dy=0.60 dz=0.62 droll=0.26 dpitch=0.36 dyaw=0.41 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer  4 (604s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.51 dy=0.60 dz=0.62 droll=0.26 dpitch=0.36 dyaw=0.41 gripper_state=0.93 gripper_cmd=0.83
+[probe] layer  5 (604s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.50 dy=0.60 dz=0.62 droll=0.26 dpitch=0.36 dyaw=0.42 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer  6 (604s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.50 dy=0.60 dz=0.62 droll=0.26 dpitch=0.36 dyaw=0.42 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer  7 (604s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.50 dy=0.60 dz=0.62 droll=0.26 dpitch=0.36 dyaw=0.42 gripper_state=0.93 gripper_cmd=0.84
+[probe] layer  8 (604s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.50 dy=0.60 dz=0.62 droll=0.26 dpitch=0.36 dyaw=0.42 gripper_state=0.93 gripper_cmd=0.83
+[probe] layer  9 (604s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.82 dx=0.50 dy=0.60 dz=0.62 droll=0.27 dpitch=0.36 dyaw=0.42 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer 10 (604s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.82 dx=0.50 dy=0.60 dz=0.62 droll=0.27 dpitch=0.36 dyaw=0.42 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer 11 (604s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.82 dx=0.51 dy=0.60 dz=0.62 droll=0.27 dpitch=0.36 dyaw=0.42 gripper_state=0.93 gripper_cmd=0.84
+[probe] layer 12 (604s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.82 dx=0.51 dy=0.60 dz=0.62 droll=0.27 dpitch=0.37 dyaw=0.42 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 13 (604s): x=0.84 y=0.89 z=0.99 roll=0.11 pitch=0.82 yaw=0.82 dx=0.51 dy=0.60 dz=0.62 droll=0.27 dpitch=0.37 dyaw=0.42 gripper_state=0.93 gripper_cmd=0.84
+[probe] layer 14 (604s): x=0.84 y=0.89 z=0.99 roll=0.11 pitch=0.82 yaw=0.82 dx=0.51 dy=0.60 dz=0.62 droll=0.27 dpitch=0.37 dyaw=0.42 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 15 (604s): x=0.84 y=0.89 z=0.99 roll=0.11 pitch=0.82 yaw=0.82 dx=0.51 dy=0.60 dz=0.62 droll=0.27 dpitch=0.36 dyaw=0.42 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 16 (604s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.82 dx=0.51 dy=0.60 dz=0.62 droll=0.27 dpitch=0.37 dyaw=0.43 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 17 (604s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.82 dx=0.51 dy=0.60 dz=0.62 droll=0.28 dpitch=0.37 dyaw=0.43 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer 18 (604s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.82 dx=0.52 dy=0.60 dz=0.62 droll=0.25 dpitch=0.37 dyaw=0.43 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer 19 (604s): x=0.83 y=0.89 z=0.99 roll=0.11 pitch=0.82 yaw=0.82 dx=0.52 dy=0.60 dz=0.62 droll=0.25 dpitch=0.37 dyaw=0.43 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 20 (604s): x=0.83 y=0.89 z=0.99 roll=0.11 pitch=0.82 yaw=0.81 dx=0.51 dy=0.60 dz=0.62 droll=0.28 dpitch=0.37 dyaw=0.44 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 21 (604s): x=0.83 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.52 dy=0.60 dz=0.62 droll=0.29 dpitch=0.37 dyaw=0.44 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 22 (604s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.52 dy=0.60 dz=0.62 droll=0.29 dpitch=0.37 dyaw=0.44 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer 23 (604s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.52 dy=0.61 dz=0.62 droll=0.30 dpitch=0.37 dyaw=0.44 gripper_state=0.94 gripper_cmd=0.82
+[probe] layer 24 (604s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.52 dy=0.60 dz=0.62 droll=0.30 dpitch=0.37 dyaw=0.44 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 25 (604s): x=0.84 y=0.89 z=0.99 roll=0.11 pitch=0.82 yaw=0.81 dx=0.51 dy=0.61 dz=0.63 droll=0.29 dpitch=0.37 dyaw=0.45 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer 26 (604s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.82 dx=0.51 dy=0.61 dz=0.63 droll=0.30 dpitch=0.38 dyaw=0.46 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 27 (604s): x=0.84 y=0.89 z=0.99 roll=0.11 pitch=0.83 yaw=0.82 dx=0.51 dy=0.61 dz=0.63 droll=0.30 dpitch=0.38 dyaw=0.45 gripper_state=0.94 gripper_cmd=0.82
+[probe] layer 28 (604s): x=0.84 y=0.89 z=0.99 roll=0.11 pitch=0.83 yaw=0.82 dx=0.52 dy=0.62 dz=0.63 droll=0.30 dpitch=0.37 dyaw=0.46 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 29 (604s): x=0.84 y=0.89 z=0.99 roll=0.11 pitch=0.83 yaw=0.83 dx=0.52 dy=0.62 dz=0.63 droll=0.30 dpitch=0.37 dyaw=0.45 gripper_state=0.94 gripper_cmd=0.82
+[probe] layer 30 (604s): x=0.84 y=0.89 z=0.99 roll=0.12 pitch=0.83 yaw=0.83 dx=0.52 dy=0.62 dz=0.64 droll=0.30 dpitch=0.36 dyaw=0.45 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 31 (604s): x=0.84 y=0.89 z=0.99 roll=0.12 pitch=0.83 yaw=0.83 dx=0.50 dy=0.63 dz=0.64 droll=0.30 dpitch=0.36 dyaw=0.45 gripper_state=0.94 gripper_cmd=0.83
+[probe] best layer per feature (pooling 'no_state'):
+   x              layer 30  R2 0.844
+   y              layer 16  R2 0.890
+   z              layer 31  R2 0.987
+   roll           layer 31  R2 0.123
+   pitch          layer 31  R2 0.832
+   yaw            layer 30  R2 0.831
+   dx             layer 29  R2 0.521
+   dy             layer 31  R2 0.628
+   dz             layer 31  R2 0.640
+   droll          layer 28  R2 0.302
+   dpitch         layer 27  R2 0.379
+   dyaw           layer 28  R2 0.459
+   gripper_state  layer 26  accuracy 0.944  (chance 0.67)
+   gripper_cmd    layer 17  accuracy 0.844  (chance 0.52)
+[probe] DONE -> feature_control/logs/smolvla_libero/probe_results_no_state.json
+[probe] 5933 train / 666 test frames (40 held-out episodes)
+[probe] pooling 'images': fitting 32 layers with 32 parallel jobs
+[Parallel(n_jobs=32)]: Using backend LokyBackend with 32 concurrent workers.
+/venv/lerobot/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 3000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=3000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+[Parallel(n_jobs=32)]: Done   4 out of  32 | elapsed:  8.4min remaining: 59.1min
+[Parallel(n_jobs=32)]: Done  11 out of  32 | elapsed:  9.0min remaining: 17.2min
+[Parallel(n_jobs=32)]: Done  18 out of  32 | elapsed:  9.3min remaining:  7.2min
+[Parallel(n_jobs=32)]: Done  25 out of  32 | elapsed:  9.6min remaining:  2.7min
+[Parallel(n_jobs=32)]: Done  32 out of  32 | elapsed:  9.7min finished
+[probe] layer  0 (585s): x=0.83 y=0.89 z=0.99 roll=0.09 pitch=0.81 yaw=0.81 dx=0.51 dy=0.60 dz=0.61 droll=0.24 dpitch=0.35 dyaw=0.38 gripper_state=0.93 gripper_cmd=0.84
+[probe] layer  1 (585s): x=0.83 y=0.88 z=0.99 roll=0.09 pitch=0.81 yaw=0.81 dx=0.51 dy=0.60 dz=0.62 droll=0.24 dpitch=0.35 dyaw=0.39 gripper_state=0.93 gripper_cmd=0.84
+[probe] layer  2 (585s): x=0.83 y=0.89 z=0.99 roll=0.09 pitch=0.81 yaw=0.81 dx=0.51 dy=0.60 dz=0.62 droll=0.24 dpitch=0.35 dyaw=0.39 gripper_state=0.93 gripper_cmd=0.84
+[probe] layer  3 (585s): x=0.84 y=0.89 z=0.99 roll=0.09 pitch=0.81 yaw=0.81 dx=0.51 dy=0.60 dz=0.62 droll=0.24 dpitch=0.35 dyaw=0.39 gripper_state=0.93 gripper_cmd=0.84
+[probe] layer  4 (585s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.81 yaw=0.81 dx=0.51 dy=0.60 dz=0.62 droll=0.24 dpitch=0.36 dyaw=0.40 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer  5 (585s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.81 yaw=0.81 dx=0.51 dy=0.60 dz=0.62 droll=0.25 dpitch=0.35 dyaw=0.40 gripper_state=0.93 gripper_cmd=0.84
+[probe] layer  6 (585s): x=0.84 y=0.89 z=0.99 roll=0.09 pitch=0.81 yaw=0.81 dx=0.51 dy=0.60 dz=0.62 droll=0.25 dpitch=0.36 dyaw=0.40 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer  7 (585s): x=0.84 y=0.89 z=0.99 roll=0.09 pitch=0.81 yaw=0.81 dx=0.51 dy=0.60 dz=0.62 droll=0.25 dpitch=0.35 dyaw=0.40 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer  8 (585s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.81 yaw=0.81 dx=0.51 dy=0.60 dz=0.62 droll=0.25 dpitch=0.36 dyaw=0.41 gripper_state=0.93 gripper_cmd=0.83
+[probe] layer  9 (585s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.81 yaw=0.81 dx=0.51 dy=0.60 dz=0.62 droll=0.25 dpitch=0.36 dyaw=0.40 gripper_state=0.93 gripper_cmd=0.85
+[probe] layer 10 (585s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.81 yaw=0.82 dx=0.51 dy=0.60 dz=0.62 droll=0.25 dpitch=0.36 dyaw=0.41 gripper_state=0.93 gripper_cmd=0.84
+[probe] layer 11 (585s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.81 yaw=0.82 dx=0.51 dy=0.60 dz=0.62 droll=0.26 dpitch=0.36 dyaw=0.41 gripper_state=0.93 gripper_cmd=0.84
+[probe] layer 12 (585s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.81 yaw=0.81 dx=0.51 dy=0.60 dz=0.62 droll=0.26 dpitch=0.36 dyaw=0.41 gripper_state=0.93 gripper_cmd=0.84
+[probe] layer 13 (585s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.81 yaw=0.81 dx=0.51 dy=0.60 dz=0.62 droll=0.26 dpitch=0.36 dyaw=0.41 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer 14 (585s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.81 yaw=0.81 dx=0.51 dy=0.60 dz=0.62 droll=0.26 dpitch=0.36 dyaw=0.41 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 15 (585s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.81 yaw=0.81 dx=0.51 dy=0.60 dz=0.62 droll=0.26 dpitch=0.36 dyaw=0.41 gripper_state=0.93 gripper_cmd=0.83
+[probe] layer 16 (585s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.81 yaw=0.82 dx=0.51 dy=0.60 dz=0.62 droll=0.26 dpitch=0.36 dyaw=0.42 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 17 (585s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.81 yaw=0.81 dx=0.51 dy=0.60 dz=0.62 droll=0.27 dpitch=0.36 dyaw=0.42 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer 18 (585s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.81 yaw=0.81 dx=0.52 dy=0.60 dz=0.62 droll=0.27 dpitch=0.36 dyaw=0.42 gripper_state=0.93 gripper_cmd=0.84
+[probe] layer 19 (585s): x=0.83 y=0.89 z=0.99 roll=0.10 pitch=0.81 yaw=0.81 dx=0.52 dy=0.60 dz=0.62 droll=0.27 dpitch=0.37 dyaw=0.42 gripper_state=0.93 gripper_cmd=0.84
+[probe] layer 20 (585s): x=0.83 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.52 dy=0.60 dz=0.62 droll=0.27 dpitch=0.37 dyaw=0.43 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 21 (585s): x=0.83 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.52 dy=0.60 dz=0.62 droll=0.28 dpitch=0.36 dyaw=0.43 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 22 (585s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.52 dy=0.60 dz=0.62 droll=0.28 dpitch=0.36 dyaw=0.43 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer 23 (585s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.52 dy=0.60 dz=0.62 droll=0.29 dpitch=0.36 dyaw=0.43 gripper_state=0.93 gripper_cmd=0.83
+[probe] layer 24 (585s): x=0.83 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.52 dy=0.60 dz=0.62 droll=0.29 dpitch=0.37 dyaw=0.43 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 25 (585s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.51 dy=0.60 dz=0.63 droll=0.29 dpitch=0.37 dyaw=0.44 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer 26 (585s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.51 dy=0.60 dz=0.63 droll=0.29 dpitch=0.37 dyaw=0.45 gripper_state=0.94 gripper_cmd=0.84
+[probe] layer 27 (585s): x=0.84 y=0.89 z=0.99 roll=0.12 pitch=0.82 yaw=0.81 dx=0.52 dy=0.61 dz=0.63 droll=0.29 dpitch=0.37 dyaw=0.44 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 28 (585s): x=0.84 y=0.89 z=0.99 roll=0.10 pitch=0.82 yaw=0.81 dx=0.52 dy=0.61 dz=0.63 droll=0.30 dpitch=0.37 dyaw=0.45 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 29 (585s): x=0.84 y=0.88 z=0.99 roll=0.10 pitch=0.82 yaw=0.82 dx=0.53 dy=0.61 dz=0.63 droll=0.29 dpitch=0.37 dyaw=0.44 gripper_state=0.94 gripper_cmd=0.82
+[probe] layer 30 (585s): x=0.85 y=0.89 z=0.99 roll=0.13 pitch=0.83 yaw=0.83 dx=0.52 dy=0.61 dz=0.64 droll=0.29 dpitch=0.36 dyaw=0.44 gripper_state=0.94 gripper_cmd=0.83
+[probe] layer 31 (585s): x=0.84 y=0.89 z=0.99 roll=0.13 pitch=0.83 yaw=0.82 dx=0.52 dy=0.62 dz=0.64 droll=0.29 dpitch=0.36 dyaw=0.46 gripper_state=0.94 gripper_cmd=0.83
+[probe] best layer per feature (pooling 'images'):
+   x              layer 30  R2 0.846
+   y              layer 31  R2 0.888
+   z              layer 31  R2 0.987
+   roll           layer 30  R2 0.129
+   pitch          layer 31  R2 0.828
+   yaw            layer 30  R2 0.827
+   dx             layer 29  R2 0.526
+   dy             layer 31  R2 0.622
+   dz             layer 31  R2 0.638
+   droll          layer 28  R2 0.295
+   dpitch         layer 26  R2 0.372
+   dyaw           layer 31  R2 0.465
+   gripper_state  layer 26  accuracy 0.944  (chance 0.67)
+   gripper_cmd    layer  9  accuracy 0.845  (chance 0.52)
+[probe] DONE -> feature_control/logs/smolvla_libero/probe_results_images.json
+Using env 'lerobot': /venv/lerobot/bin/python
+>>> MODEL=smolvla POLICY=HuggingFaceVLA/smolvla_libero DATASET=lerobot/libero RUN=smolvla_libero POOLINGS=all,no_state,images
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 800.06it/s]
+Loading  HuggingFaceTB/SmolVLM2-500M-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:  64%|██████▎   | 311/489 [00:00<00:00, 3105.94it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 3349.45it/s]
+[sweep] requested dtype bfloat16; VLM weights are torch.bfloat16; pooling all
+[sweep] dz layer  0: a=-0.50:-0.8722 a=-0.20:-0.5906 a=-0.10:-0.3970 a=+0.10:+0.3910 a=+0.20:+0.6377 a=+0.50:+0.9600
+[sweep] dz layer  1: a=-0.50:-0.8527 a=-0.20:-0.5767 a=-0.10:-0.3873 a=+0.10:+0.3917 a=+0.20:+0.6379 a=+0.50:+0.9529
+[sweep] dz layer  2: a=-0.50:-0.8312 a=-0.20:-0.5930 a=-0.10:-0.4323 a=+0.10:+0.3894 a=+0.20:+0.6388 a=+0.50:+0.9378
+[sweep] dz layer  3: a=-0.50:-0.8162 a=-0.20:-0.5922 a=-0.10:-0.4523 a=+0.10:+0.4631 a=+0.20:+0.6360 a=+0.50:+0.9536
+[sweep] dz layer  4: a=-0.50:-0.8117 a=-0.20:-0.5714 a=-0.10:-0.4247 a=+0.10:+0.4314 a=+0.20:+0.5894 a=+0.50:+0.9106
+[sweep] dz layer  5: a=-0.50:-0.7624 a=-0.20:-0.5379 a=-0.10:-0.4172 a=+0.10:+0.4205 a=+0.20:+0.5564 a=+0.50:+0.8996
+[sweep] dz layer  6: a=-0.50:-0.7120 a=-0.20:-0.4918 a=-0.10:-0.3753 a=+0.10:+0.4131 a=+0.20:+0.5345 a=+0.50:+0.8864
+[sweep] dz layer  7: a=-0.50:-0.7134 a=-0.20:-0.4751 a=-0.10:-0.3627 a=+0.10:+0.3574 a=+0.20:+0.4649 a=+0.50:+0.8140
+[sweep] dz layer  8: a=-0.50:-0.6896 a=-0.20:-0.4461 a=-0.10:-0.3300 a=+0.10:+0.3610 a=+0.20:+0.4577 a=+0.50:+0.7849
+[sweep] dz layer  9: a=-0.50:-0.6562 a=-0.20:-0.4154 a=-0.10:-0.2917 a=+0.10:+0.3167 a=+0.20:+0.4196 a=+0.50:+0.7474
+[sweep] dz layer 10: a=-0.50:-0.6322 a=-0.20:-0.3856 a=-0.10:-0.2743 a=+0.10:+0.3098 a=+0.20:+0.4132 a=+0.50:+0.7207
+[sweep] dz layer 11: a=-0.50:-0.5614 a=-0.20:-0.3219 a=-0.10:-0.2157 a=+0.10:+0.2879 a=+0.20:+0.3795 a=+0.50:+0.6696
+[sweep] dz layer 12: a=-0.50:-0.5386 a=-0.20:-0.2855 a=-0.10:-0.1778 a=+0.10:+0.2446 a=+0.20:+0.3349 a=+0.50:+0.6136
+[sweep] dz layer 13: a=-0.50:-0.5011 a=-0.20:-0.2618 a=-0.10:-0.1609 a=+0.10:+0.2225 a=+0.20:+0.3116 a=+0.50:+0.5773
+[sweep] dz layer 14: a=-0.50:-0.5151 a=-0.20:-0.2750 a=-0.10:-0.1693 a=+0.10:+0.2278 a=+0.20:+0.3230 a=+0.50:+0.5933
+[sweep] dz layer 15: a=-0.50:-0.5222 a=-0.20:-0.2911 a=-0.10:-0.1802 a=+0.10:+0.2214 a=+0.20:+0.3119 a=+0.50:+0.5655
+[sweep] dz layer 16: a=-0.50:-0.5075 a=-0.20:-0.2850 a=-0.10:-0.1728 a=+0.10:+0.2186 a=+0.20:+0.3136 a=+0.50:+0.5534
+[sweep] dz layer 17: a=-0.50:-0.5146 a=-0.20:-0.2906 a=-0.10:-0.1793 a=+0.10:+0.1988 a=+0.20:+0.2951 a=+0.50:+0.5411
+[sweep] dz layer 18: a=-0.50:-0.4990 a=-0.20:-0.2905 a=-0.10:-0.1879 a=+0.10:+0.1922 a=+0.20:+0.2880 a=+0.50:+0.5225
+[sweep] dz layer 19: a=-0.50:-0.4797 a=-0.20:-0.2819 a=-0.10:-0.1695 a=+0.10:+0.1751 a=+0.20:+0.2814 a=+0.50:+0.5084
+[sweep] dz layer 20: a=-0.50:-0.4859 a=-0.20:-0.2979 a=-0.10:-0.1930 a=+0.10:+0.1755 a=+0.20:+0.2823 a=+0.50:+0.5084
+[sweep] dz layer 21: a=-0.50:-0.4314 a=-0.20:-0.2601 a=-0.10:-0.1641 a=+0.10:+0.1684 a=+0.20:+0.2666 a=+0.50:+0.4665
+[sweep] dz layer 22: a=-0.50:-0.4298 a=-0.20:-0.2636 a=-0.10:-0.1697 a=+0.10:+0.1654 a=+0.20:+0.2630 a=+0.50:+0.4571
+[sweep] dz layer 23: a=-0.50:-0.4072 a=-0.20:-0.2441 a=-0.10:-0.1492 a=+0.10:+0.1475 a=+0.20:+0.2495 a=+0.50:+0.4276
+[sweep] dz layer 24: a=-0.50:-0.3847 a=-0.20:-0.2212 a=-0.10:-0.1318 a=+0.10:+0.1417 a=+0.20:+0.2453 a=+0.50:+0.4206
+[sweep] dz layer 25: a=-0.50:-0.3564 a=-0.20:-0.1982 a=-0.10:-0.1138 a=+0.10:+0.1124 a=+0.20:+0.2128 a=+0.50:+0.3765
+[sweep] dz layer 26: a=-0.50:-0.2821 a=-0.20:-0.1590 a=-0.10:-0.0924 a=+0.10:+0.1056 a=+0.20:+0.1885 a=+0.50:+0.3156
+[sweep] dz layer 27: a=-0.50:-0.2493 a=-0.20:-0.1331 a=-0.10:-0.0695 a=+0.10:+0.0804 a=+0.20:+0.1433 a=+0.50:+0.2476
+[sweep] dz layer 28: a=-0.50:-0.1453 a=-0.20:-0.0749 a=-0.10:-0.0394 a=+0.10:+0.0536 a=+0.20:+0.1044 a=+0.50:+0.1892
+[sweep] dz layer 29: a=-0.50:-0.0599 a=-0.20:-0.0286 a=-0.10:-0.0169 a=+0.10:+0.0236 a=+0.20:+0.0488 a=+0.50:+0.1022
+[sweep] dz layer 30: a=-0.50:+0.0193 a=-0.20:+0.0137 a=-0.10:+0.0072 a=+0.10:-0.0048 a=+0.20:-0.0088 a=+0.50:-0.0147
+[sweep] dz layer 31: a=-0.50:+0.0000 a=-0.20:+0.0000 a=-0.10:+0.0000 a=+0.10:+0.0000 a=+0.20:+0.0000 a=+0.50:+0.0000
+[sweep] gripper_cmd layer  0: a=-0.50:-0.9110 a=-0.20:-0.8617 a=-0.10:-0.7995 a=+0.10:+1.0234 a=+0.20:+1.0596 a=+0.50:+1.1499
+[sweep] gripper_cmd layer  1: a=-0.50:-0.9017 a=-0.20:-0.8483 a=-0.10:-0.7681 a=+0.10:+0.9761 a=+0.20:+1.0454 a=+0.50:+1.1655
+[sweep] gripper_cmd layer  2: a=-0.50:-0.9006 a=-0.20:-0.8563 a=-0.10:-0.8037 a=+0.10:+0.8637 a=+0.20:+1.0066 a=+0.50:+1.1686
+[sweep] gripper_cmd layer  3: a=-0.50:-0.8937 a=-0.20:-0.8471 a=-0.10:-0.7457 a=+0.10:+0.7021 a=+0.20:+0.8550 a=+0.50:+1.1457
+[sweep] gripper_cmd layer  4: a=-0.50:-0.9006 a=-0.20:-0.8376 a=-0.10:-0.7005 a=+0.10:+0.6887 a=+0.20:+0.8401 a=+0.50:+1.1362
+[sweep] gripper_cmd layer  5: a=-0.50:-0.8992 a=-0.20:-0.8113 a=-0.10:-0.5336 a=+0.10:+0.6243 a=+0.20:+0.7700 a=+0.50:+1.1040
+[sweep] gripper_cmd layer  6: a=-0.50:-0.9022 a=-0.20:-0.8228 a=-0.10:-0.5966 a=+0.10:+0.5803 a=+0.20:+0.7463 a=+0.50:+1.1187
+[sweep] gripper_cmd layer  7: a=-0.50:-0.8852 a=-0.20:-0.5651 a=-0.10:-0.2542 a=+0.10:+0.2832 a=+0.20:+0.4142 a=+0.50:+0.9239
+[sweep] gripper_cmd layer  8: a=-0.50:-0.8435 a=-0.20:-0.4649 a=-0.10:-0.1926 a=+0.10:+0.2883 a=+0.20:+0.3951 a=+0.50:+0.8569
+[sweep] gripper_cmd layer  9: a=-0.50:-0.8188 a=-0.20:-0.4388 a=-0.10:-0.2734 a=+0.10:+0.1785 a=+0.20:+0.2959 a=+0.50:+0.7925
+[sweep] gripper_cmd layer 10: a=-0.50:-0.8085 a=-0.20:-0.4251 a=-0.10:-0.2453 a=+0.10:+0.1510 a=+0.20:+0.2732 a=+0.50:+0.7437
+[sweep] gripper_cmd layer 11: a=-0.50:-0.7224 a=-0.20:-0.3601 a=-0.10:-0.2003 a=+0.10:+0.0694 a=+0.20:+0.1648 a=+0.50:+0.5213
+[sweep] gripper_cmd layer 12: a=-0.50:-0.6510 a=-0.20:-0.2899 a=-0.10:-0.1675 a=+0.10:+0.1037 a=+0.20:+0.1635 a=+0.50:+0.4523
+[sweep] gripper_cmd layer 13: a=-0.50:-0.6032 a=-0.20:-0.2744 a=-0.10:-0.1657 a=+0.10:+0.0646 a=+0.20:+0.1187 a=+0.50:+0.3740
+[sweep] gripper_cmd layer 14: a=-0.50:-0.5498 a=-0.20:-0.2483 a=-0.10:-0.1583 a=+0.10:+0.0635 a=+0.20:+0.1262 a=+0.50:+0.3359
+[sweep] gripper_cmd layer 15: a=-0.50:-0.5082 a=-0.20:-0.2404 a=-0.10:-0.1530 a=+0.10:+0.0990 a=+0.20:+0.1518 a=+0.50:+0.3549
+[sweep] gripper_cmd layer 16: a=-0.50:-0.4181 a=-0.20:-0.1923 a=-0.10:-0.1177 a=+0.10:+0.0734 a=+0.20:+0.1409 a=+0.50:+0.3379
+[sweep] gripper_cmd layer 17: a=-0.50:-0.3758 a=-0.20:-0.1655 a=-0.10:-0.0974 a=+0.10:+0.0824 a=+0.20:+0.1454 a=+0.50:+0.3737
+[sweep] gripper_cmd layer 18: a=-0.50:-0.3414 a=-0.20:-0.1524 a=-0.10:-0.0939 a=+0.10:+0.1274 a=+0.20:+0.1737 a=+0.50:+0.3829
+[sweep] gripper_cmd layer 19: a=-0.50:-0.3346 a=-0.20:-0.1439 a=-0.10:-0.0788 a=+0.10:+0.1298 a=+0.20:+0.1703 a=+0.50:+0.3561
+[sweep] gripper_cmd layer 20: a=-0.50:-0.3243 a=-0.20:-0.1408 a=-0.10:-0.0833 a=+0.10:+0.1179 a=+0.20:+0.1621 a=+0.50:+0.3336
+[sweep] gripper_cmd layer 21: a=-0.50:-0.3266 a=-0.20:-0.1571 a=-0.10:-0.0956 a=+0.10:+0.1136 a=+0.20:+0.1549 a=+0.50:+0.3186
+[sweep] gripper_cmd layer 22: a=-0.50:-0.2572 a=-0.20:-0.1198 a=-0.10:-0.0773 a=+0.10:+0.0934 a=+0.20:+0.1408 a=+0.50:+0.2547
+[sweep] gripper_cmd layer 23: a=-0.50:-0.1956 a=-0.20:-0.0889 a=-0.10:-0.0419 a=+0.10:+0.0846 a=+0.20:+0.1174 a=+0.50:+0.2018
+[sweep] gripper_cmd layer 24: a=-0.50:-0.1728 a=-0.20:-0.0818 a=-0.10:-0.0403 a=+0.10:+0.0769 a=+0.20:+0.1095 a=+0.50:+0.1709
+[sweep] gripper_cmd layer 25: a=-0.50:-0.1358 a=-0.20:-0.0614 a=-0.10:-0.0283 a=+0.10:+0.0587 a=+0.20:+0.0913 a=+0.50:+0.1482
+[sweep] gripper_cmd layer 26: a=-0.50:-0.0926 a=-0.20:-0.0425 a=-0.10:-0.0226 a=+0.10:+0.0300 a=+0.20:+0.0532 a=+0.50:+0.0901
+[sweep] gripper_cmd layer 27: a=-0.50:-0.0181 a=-0.20:-0.0093 a=-0.10:-0.0055 a=+0.10:+0.0074 a=+0.20:+0.0239 a=+0.50:+0.0272
+[sweep] gripper_cmd layer 28: a=-0.50:-0.0483 a=-0.20:-0.0258 a=-0.10:-0.0155 a=+0.10:+0.0233 a=+0.20:+0.0431 a=+0.50:+0.0606
+[sweep] gripper_cmd layer 29: a=-0.50:-0.0339 a=-0.20:-0.0157 a=-0.10:-0.0087 a=+0.10:+0.0149 a=+0.20:+0.0252 a=+0.50:+0.0449
+[sweep] gripper_cmd layer 30: a=-0.50:-0.0388 a=-0.20:-0.0180 a=-0.10:-0.0105 a=+0.10:+0.0156 a=+0.20:+0.0262 a=+0.50:+0.0475
+[sweep] gripper_cmd layer 31: a=-0.50:+0.0000 a=-0.20:+0.0000 a=-0.10:+0.0000 a=+0.10:+0.0000 a=+0.20:+0.0000 a=+0.50:+0.0000
+[ctrl] best dz observer is the last layer 31 (its output is never read); using layer 26 instead
+[ctrl] dz_high @L26: observer in-interval 0% -> 0%; predicted dz in-interval 6% -> 6%; mean dz -0.1378 -> -0.1335
+[ctrl] dz_low @L26: observer in-interval 2% -> 2%; predicted dz in-interval 10% -> 10%; mean dz -0.1378 -> -0.1404
+[sweep] per-frame logs -> feature_control/logs/smolvla_libero/frames.csv / .npz (387 conditions x 50 frames)
+[sweep] DONE -> feature_control/logs/smolvla_libero/sweep_results.json
+[plot] -> feature_control/logs/smolvla_libero/frames_examples.png, feature_control/logs/smolvla_libero/frames_ctrl_hist.png
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 678.20it/s]
+Loading  HuggingFaceTB/SmolVLM2-500M-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 286/489 [00:00<00:00, 2851.38it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 3332.71it/s]
+[sweep] requested dtype bfloat16; VLM weights are torch.bfloat16; pooling no_state
+[sweep] dz layer  0: a=-0.50:-0.8154 a=-0.20:-0.5321 a=-0.10:-0.3632 a=+0.10:+0.3443 a=+0.20:+0.5806 a=+0.50:+0.9451
+[sweep] dz layer  1: a=-0.50:-0.8051 a=-0.20:-0.5314 a=-0.10:-0.3650 a=+0.10:+0.3209 a=+0.20:+0.5532 a=+0.50:+0.9400
+[sweep] dz layer  2: a=-0.50:-0.7595 a=-0.20:-0.5163 a=-0.10:-0.3774 a=+0.10:+0.3193 a=+0.20:+0.5615 a=+0.50:+0.9291
+[sweep] dz layer  3: a=-0.50:-0.7795 a=-0.20:-0.5411 a=-0.10:-0.3908 a=+0.10:+0.3085 a=+0.20:+0.5154 a=+0.50:+0.9565
+[sweep] dz layer  4: a=-0.50:-0.7462 a=-0.20:-0.4915 a=-0.10:-0.3490 a=+0.10:+0.2783 a=+0.20:+0.4360 a=+0.50:+0.8756
+[sweep] dz layer  5: a=-0.50:-0.6840 a=-0.20:-0.4587 a=-0.10:-0.3431 a=+0.10:+0.2928 a=+0.20:+0.4318 a=+0.50:+0.8431
+[sweep] dz layer  6: a=-0.50:-0.6345 a=-0.20:-0.4158 a=-0.10:-0.3015 a=+0.10:+0.2842 a=+0.20:+0.3987 a=+0.50:+0.7421
+[sweep] dz layer  7: a=-0.50:-0.6699 a=-0.20:-0.4118 a=-0.10:-0.2988 a=+0.10:+0.2881 a=+0.20:+0.3981 a=+0.50:+0.7220
+[sweep] dz layer  8: a=-0.50:-0.6464 a=-0.20:-0.3896 a=-0.10:-0.2678 a=+0.10:+0.2950 a=+0.20:+0.3906 a=+0.50:+0.6768
+[sweep] dz layer  9: a=-0.50:-0.6277 a=-0.20:-0.3809 a=-0.10:-0.2534 a=+0.10:+0.2694 a=+0.20:+0.3761 a=+0.50:+0.6742
+[sweep] dz layer 10: a=-0.50:-0.5907 a=-0.20:-0.3445 a=-0.10:-0.2339 a=+0.10:+0.2633 a=+0.20:+0.3687 a=+0.50:+0.6547
+[sweep] dz layer 11: a=-0.50:-0.5357 a=-0.20:-0.2952 a=-0.10:-0.1954 a=+0.10:+0.2450 a=+0.20:+0.3364 a=+0.50:+0.6129
+[sweep] dz layer 12: a=-0.50:-0.5186 a=-0.20:-0.2659 a=-0.10:-0.1627 a=+0.10:+0.2097 a=+0.20:+0.3003 a=+0.50:+0.5603
+[sweep] dz layer 13: a=-0.50:-0.4856 a=-0.20:-0.2497 a=-0.10:-0.1500 a=+0.10:+0.1907 a=+0.20:+0.2739 a=+0.50:+0.5173
+[sweep] dz layer 14: a=-0.50:-0.4915 a=-0.20:-0.2557 a=-0.10:-0.1488 a=+0.10:+0.1918 a=+0.20:+0.2851 a=+0.50:+0.5392
+[sweep] dz layer 15: a=-0.50:-0.5023 a=-0.20:-0.2756 a=-0.10:-0.1694 a=+0.10:+0.1993 a=+0.20:+0.2857 a=+0.50:+0.5331
+[sweep] dz layer 16: a=-0.50:-0.4852 a=-0.20:-0.2668 a=-0.10:-0.1592 a=+0.10:+0.1930 a=+0.20:+0.2799 a=+0.50:+0.5106
+[sweep] dz layer 17: a=-0.50:-0.4872 a=-0.20:-0.2686 a=-0.10:-0.1642 a=+0.10:+0.1687 a=+0.20:+0.2588 a=+0.50:+0.4936
+[sweep] dz layer 18: a=-0.50:-0.4692 a=-0.20:-0.2656 a=-0.10:-0.1707 a=+0.10:+0.1662 a=+0.20:+0.2561 a=+0.50:+0.4773
+[sweep] dz layer 19: a=-0.50:-0.4571 a=-0.20:-0.2632 a=-0.10:-0.1556 a=+0.10:+0.1515 a=+0.20:+0.2508 a=+0.50:+0.4666
+[sweep] dz layer 20: a=-0.50:-0.4639 a=-0.20:-0.2795 a=-0.10:-0.1787 a=+0.10:+0.1515 a=+0.20:+0.2510 a=+0.50:+0.4649
+[sweep] dz layer 21: a=-0.50:-0.4119 a=-0.20:-0.2445 a=-0.10:-0.1518 a=+0.10:+0.1430 a=+0.20:+0.2339 a=+0.50:+0.4232
+[sweep] dz layer 22: a=-0.50:-0.4072 a=-0.20:-0.2447 a=-0.10:-0.1546 a=+0.10:+0.1388 a=+0.20:+0.2274 a=+0.50:+0.4096
+[sweep] dz layer 23: a=-0.50:-0.3900 a=-0.20:-0.2290 a=-0.10:-0.1373 a=+0.10:+0.1227 a=+0.20:+0.2132 a=+0.50:+0.3795
+[sweep] dz layer 24: a=-0.50:-0.3680 a=-0.20:-0.2076 a=-0.10:-0.1211 a=+0.10:+0.1165 a=+0.20:+0.2074 a=+0.50:+0.3734
+[sweep] dz layer 25: a=-0.50:-0.3469 a=-0.20:-0.1903 a=-0.10:-0.1069 a=+0.10:+0.0955 a=+0.20:+0.1841 a=+0.50:+0.3389
+[sweep] dz layer 26: a=-0.50:-0.2754 a=-0.20:-0.1537 a=-0.10:-0.0869 a=+0.10:+0.0881 a=+0.20:+0.1612 a=+0.50:+0.2811
+[sweep] dz layer 27: a=-0.50:-0.2398 a=-0.20:-0.1262 a=-0.10:-0.0649 a=+0.10:+0.0739 a=+0.20:+0.1335 a=+0.50:+0.2352
+[sweep] dz layer 28: a=-0.50:-0.1372 a=-0.20:-0.0697 a=-0.10:-0.0362 a=+0.10:+0.0486 a=+0.20:+0.0967 a=+0.50:+0.1792
+[sweep] dz layer 29: a=-0.50:-0.0580 a=-0.20:-0.0275 a=-0.10:-0.0162 a=+0.10:+0.0223 a=+0.20:+0.0459 a=+0.50:+0.0966
+[sweep] dz layer 30: a=-0.50:+0.0177 a=-0.20:+0.0124 a=-0.10:+0.0063 a=+0.10:-0.0033 a=+0.20:-0.0060 a=+0.50:-0.0103
+[sweep] dz layer 31: a=-0.50:+0.0000 a=-0.20:+0.0000 a=-0.10:+0.0000 a=+0.10:+0.0000 a=+0.20:+0.0000 a=+0.50:+0.0000
+[sweep] gripper_cmd layer  0: a=-0.50:-0.9057 a=-0.20:-0.7265 a=-0.10:-0.6467 a=+0.10:+0.6217 a=+0.20:+0.8168 a=+0.50:+1.1203
+[sweep] gripper_cmd layer  1: a=-0.50:-0.9019 a=-0.20:-0.7567 a=-0.10:-0.6393 a=+0.10:+0.6209 a=+0.20:+0.8831 a=+0.50:+1.1448
+[sweep] gripper_cmd layer  2: a=-0.50:-0.8981 a=-0.20:-0.8086 a=-0.10:-0.6956 a=+0.10:+0.5520 a=+0.20:+0.7815 a=+0.50:+1.1297
+[sweep] gripper_cmd layer  3: a=-0.50:-0.8904 a=-0.20:-0.7664 a=-0.10:-0.5661 a=+0.10:+0.3419 a=+0.20:+0.6825 a=+0.50:+1.0616
+[sweep] gripper_cmd layer  4: a=-0.50:-0.8826 a=-0.20:-0.6528 a=-0.10:-0.4845 a=+0.10:+0.3234 a=+0.20:+0.6904 a=+0.50:+1.0913
+[sweep] gripper_cmd layer  5: a=-0.50:-0.8859 a=-0.20:-0.5957 a=-0.10:-0.3401 a=+0.10:+0.2425 a=+0.20:+0.5908 a=+0.50:+1.0488
+[sweep] gripper_cmd layer  6: a=-0.50:-0.8963 a=-0.20:-0.6583 a=-0.10:-0.3886 a=+0.10:+0.2282 a=+0.20:+0.4204 a=+0.50:+0.9802
+[sweep] gripper_cmd layer  7: a=-0.50:-0.8676 a=-0.20:-0.5394 a=-0.10:-0.3021 a=+0.10:+0.1904 a=+0.20:+0.3410 a=+0.50:+0.9064
+[sweep] gripper_cmd layer  8: a=-0.50:-0.7913 a=-0.20:-0.4410 a=-0.10:-0.2271 a=+0.10:+0.1276 a=+0.20:+0.2748 a=+0.50:+0.7807
+[sweep] gripper_cmd layer  9: a=-0.50:-0.8070 a=-0.20:-0.4480 a=-0.10:-0.2698 a=+0.10:+0.1135 a=+0.20:+0.2609 a=+0.50:+0.7300
+[sweep] gripper_cmd layer 10: a=-0.50:-0.7693 a=-0.20:-0.3966 a=-0.10:-0.2354 a=+0.10:+0.0932 a=+0.20:+0.2026 a=+0.50:+0.6361
+[sweep] gripper_cmd layer 11: a=-0.50:-0.7010 a=-0.20:-0.3372 a=-0.10:-0.1999 a=+0.10:+0.0617 a=+0.20:+0.1430 a=+0.50:+0.4779
+[sweep] gripper_cmd layer 12: a=-0.50:-0.6389 a=-0.20:-0.2863 a=-0.10:-0.1688 a=+0.10:+0.0767 a=+0.20:+0.1322 a=+0.50:+0.4092
+[sweep] gripper_cmd layer 13: a=-0.50:-0.6131 a=-0.20:-0.3008 a=-0.10:-0.1783 a=+0.10:+0.0594 a=+0.20:+0.1233 a=+0.50:+0.3374
+[sweep] gripper_cmd layer 14: a=-0.50:-0.5263 a=-0.20:-0.2334 a=-0.10:-0.1461 a=+0.10:+0.0625 a=+0.20:+0.1235 a=+0.50:+0.3100
+[sweep] gripper_cmd layer 15: a=-0.50:-0.4890 a=-0.20:-0.2244 a=-0.10:-0.1397 a=+0.10:+0.0910 a=+0.20:+0.1411 a=+0.50:+0.3245
+[sweep] gripper_cmd layer 16: a=-0.50:-0.3946 a=-0.20:-0.1799 a=-0.10:-0.1130 a=+0.10:+0.0611 a=+0.20:+0.1280 a=+0.50:+0.2919
+[sweep] gripper_cmd layer 17: a=-0.50:-0.3626 a=-0.20:-0.1532 a=-0.10:-0.0943 a=+0.10:+0.0772 a=+0.20:+0.1394 a=+0.50:+0.3435
+[sweep] gripper_cmd layer 18: a=-0.50:-0.3233 a=-0.20:-0.1361 a=-0.10:-0.0851 a=+0.10:+0.1140 a=+0.20:+0.1599 a=+0.50:+0.3470
+[sweep] gripper_cmd layer 19: a=-0.50:-0.3263 a=-0.20:-0.1397 a=-0.10:-0.0797 a=+0.10:+0.1193 a=+0.20:+0.1597 a=+0.50:+0.3291
+[sweep] gripper_cmd layer 20: a=-0.50:-0.3057 a=-0.20:-0.1369 a=-0.10:-0.0836 a=+0.10:+0.1055 a=+0.20:+0.1505 a=+0.50:+0.3040
+[sweep] gripper_cmd layer 21: a=-0.50:-0.3120 a=-0.20:-0.1496 a=-0.10:-0.0933 a=+0.10:+0.1019 a=+0.20:+0.1464 a=+0.50:+0.2944
+[sweep] gripper_cmd layer 22: a=-0.50:-0.2526 a=-0.20:-0.1258 a=-0.10:-0.0789 a=+0.10:+0.0826 a=+0.20:+0.1307 a=+0.50:+0.2267
+[sweep] gripper_cmd layer 23: a=-0.50:-0.1869 a=-0.20:-0.0879 a=-0.10:-0.0453 a=+0.10:+0.0789 a=+0.20:+0.1142 a=+0.50:+0.1904
+[sweep] gripper_cmd layer 24: a=-0.50:-0.1899 a=-0.20:-0.0958 a=-0.10:-0.0510 a=+0.10:+0.0734 a=+0.20:+0.1073 a=+0.50:+0.1656
+[sweep] gripper_cmd layer 25: a=-0.50:-0.1482 a=-0.20:-0.0707 a=-0.10:-0.0348 a=+0.10:+0.0569 a=+0.20:+0.0895 a=+0.50:+0.1519
+[sweep] gripper_cmd layer 26: a=-0.50:-0.0995 a=-0.20:-0.0500 a=-0.10:-0.0261 a=+0.10:+0.0330 a=+0.20:+0.0543 a=+0.50:+0.0891
+[sweep] gripper_cmd layer 27: a=-0.50:-0.0177 a=-0.20:-0.0077 a=-0.10:-0.0024 a=+0.10:+0.0069 a=+0.20:+0.0235 a=+0.50:+0.0274
+[sweep] gripper_cmd layer 28: a=-0.50:-0.0486 a=-0.20:-0.0253 a=-0.10:-0.0145 a=+0.10:+0.0219 a=+0.20:+0.0420 a=+0.50:+0.0601
+[sweep] gripper_cmd layer 29: a=-0.50:-0.0330 a=-0.20:-0.0146 a=-0.10:-0.0086 a=+0.10:+0.0147 a=+0.20:+0.0245 a=+0.50:+0.0439
+[sweep] gripper_cmd layer 30: a=-0.50:-0.0383 a=-0.20:-0.0178 a=-0.10:-0.0102 a=+0.10:+0.0147 a=+0.20:+0.0261 a=+0.50:+0.0468
+[sweep] gripper_cmd layer 31: a=-0.50:+0.0000 a=-0.20:+0.0000 a=-0.10:+0.0000 a=+0.10:+0.0000 a=+0.20:+0.0000 a=+0.50:+0.0000
+[ctrl] best dz observer is the last layer 31 (its output is never read); using layer 30 instead
+[ctrl] dz_high @L30: observer in-interval 0% -> 4%; predicted dz in-interval 6% -> 6%; mean dz -0.1378 -> -0.1381
+[ctrl] dz_low @L30: observer in-interval 4% -> 4%; predicted dz in-interval 10% -> 10%; mean dz -0.1378 -> -0.1377
+[sweep] per-frame logs -> feature_control/logs/smolvla_libero/frames_no_state.csv / .npz (387 conditions x 50 frames)
+[sweep] DONE -> feature_control/logs/smolvla_libero/sweep_results_no_state.json
+[plot] -> feature_control/logs/smolvla_libero/frames_examples_no_state.png, feature_control/logs/smolvla_libero/frames_ctrl_hist_no_state.png
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 764.41it/s]
+Loading  HuggingFaceTB/SmolVLM2-500M-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:  59%|█████▉    | 289/489 [00:00<00:00, 2888.80it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 3283.19it/s]
+[sweep] requested dtype bfloat16; VLM weights are torch.bfloat16; pooling images
+[sweep] dz layer  0: a=-0.50:-0.5039 a=-0.20:-0.1970 a=-0.10:-0.0975 a=+0.10:+0.0953 a=+0.20:+0.1882 a=+0.50:+0.4778
+[sweep] dz layer  1: a=-0.50:-0.4871 a=-0.20:-0.1927 a=-0.10:-0.0958 a=+0.10:+0.0937 a=+0.20:+0.1855 a=+0.50:+0.4678
+[sweep] dz layer  2: a=-0.50:-0.4548 a=-0.20:-0.1799 a=-0.10:-0.0899 a=+0.10:+0.0890 a=+0.20:+0.1757 a=+0.50:+0.4403
+[sweep] dz layer  3: a=-0.50:-0.4439 a=-0.20:-0.1745 a=-0.10:-0.0867 a=+0.10:+0.0866 a=+0.20:+0.1722 a=+0.50:+0.4385
+[sweep] dz layer  4: a=-0.50:-0.4426 a=-0.20:-0.1716 a=-0.10:-0.0852 a=+0.10:+0.0839 a=+0.20:+0.1659 a=+0.50:+0.4201
+[sweep] dz layer  5: a=-0.50:-0.4054 a=-0.20:-0.1577 a=-0.10:-0.0788 a=+0.10:+0.0776 a=+0.20:+0.1546 a=+0.50:+0.3959
+[sweep] dz layer  6: a=-0.50:-0.3978 a=-0.20:-0.1550 a=-0.10:-0.0774 a=+0.10:+0.0765 a=+0.20:+0.1522 a=+0.50:+0.3897
+[sweep] dz layer  7: a=-0.50:-0.3448 a=-0.20:-0.1320 a=-0.10:-0.0649 a=+0.10:+0.0634 a=+0.20:+0.1261 a=+0.50:+0.3186
+[sweep] dz layer  8: a=-0.50:-0.3234 a=-0.20:-0.1246 a=-0.10:-0.0613 a=+0.10:+0.0601 a=+0.20:+0.1197 a=+0.50:+0.3022
+[sweep] dz layer  9: a=-0.50:-0.3224 a=-0.20:-0.1256 a=-0.10:-0.0622 a=+0.10:+0.0613 a=+0.20:+0.1215 a=+0.50:+0.3061
+[sweep] dz layer 10: a=-0.50:-0.3226 a=-0.20:-0.1256 a=-0.10:-0.0619 a=+0.10:+0.0608 a=+0.20:+0.1207 a=+0.50:+0.3026
+[sweep] dz layer 11: a=-0.50:-0.3018 a=-0.20:-0.1188 a=-0.10:-0.0586 a=+0.10:+0.0577 a=+0.20:+0.1149 a=+0.50:+0.2897
+[sweep] dz layer 12: a=-0.50:-0.2890 a=-0.20:-0.1136 a=-0.10:-0.0561 a=+0.10:+0.0553 a=+0.20:+0.1092 a=+0.50:+0.2717
+[sweep] dz layer 13: a=-0.50:-0.2830 a=-0.20:-0.1105 a=-0.10:-0.0544 a=+0.10:+0.0536 a=+0.20:+0.1054 a=+0.50:+0.2602
+[sweep] dz layer 14: a=-0.50:-0.2761 a=-0.20:-0.1085 a=-0.10:-0.0535 a=+0.10:+0.0535 a=+0.20:+0.1054 a=+0.50:+0.2631
+[sweep] dz layer 15: a=-0.50:-0.2842 a=-0.20:-0.1104 a=-0.10:-0.0542 a=+0.10:+0.0533 a=+0.20:+0.1054 a=+0.50:+0.2625
+[sweep] dz layer 16: a=-0.50:-0.2537 a=-0.20:-0.0996 a=-0.10:-0.0493 a=+0.10:+0.0491 a=+0.20:+0.0975 a=+0.50:+0.2437
+[sweep] dz layer 17: a=-0.50:-0.2438 a=-0.20:-0.0934 a=-0.10:-0.0466 a=+0.10:+0.0464 a=+0.20:+0.0927 a=+0.50:+0.2340
+[sweep] dz layer 18: a=-0.50:-0.2268 a=-0.20:-0.0865 a=-0.10:-0.0431 a=+0.10:+0.0434 a=+0.20:+0.0869 a=+0.50:+0.2225
+[sweep] dz layer 19: a=-0.50:-0.2165 a=-0.20:-0.0830 a=-0.10:-0.0412 a=+0.10:+0.0414 a=+0.20:+0.0823 a=+0.50:+0.2088
+[sweep] dz layer 20: a=-0.50:-0.2210 a=-0.20:-0.0841 a=-0.10:-0.0416 a=+0.10:+0.0412 a=+0.20:+0.0817 a=+0.50:+0.2044
+[sweep] dz layer 21: a=-0.50:-0.1921 a=-0.20:-0.0732 a=-0.10:-0.0362 a=+0.10:+0.0359 a=+0.20:+0.0710 a=+0.50:+0.1778
+[sweep] dz layer 22: a=-0.50:-0.1770 a=-0.20:-0.0684 a=-0.10:-0.0340 a=+0.10:+0.0341 a=+0.20:+0.0679 a=+0.50:+0.1727
+[sweep] dz layer 23: a=-0.50:-0.1695 a=-0.20:-0.0649 a=-0.10:-0.0322 a=+0.10:+0.0319 a=+0.20:+0.0637 a=+0.50:+0.1615
+[sweep] dz layer 24: a=-0.50:-0.1654 a=-0.20:-0.0641 a=-0.10:-0.0318 a=+0.10:+0.0318 a=+0.20:+0.0636 a=+0.50:+0.1620
+[sweep] dz layer 25: a=-0.50:-0.1590 a=-0.20:-0.0609 a=-0.10:-0.0301 a=+0.10:+0.0298 a=+0.20:+0.0595 a=+0.50:+0.1505
+[sweep] dz layer 26: a=-0.50:-0.1214 a=-0.20:-0.0474 a=-0.10:-0.0235 a=+0.10:+0.0234 a=+0.20:+0.0470 a=+0.50:+0.1189
+[sweep] dz layer 27: a=-0.50:-0.1142 a=-0.20:-0.0449 a=-0.10:-0.0225 a=+0.10:+0.0229 a=+0.20:+0.0461 a=+0.50:+0.1195
+[sweep] dz layer 28: a=-0.50:-0.0700 a=-0.20:-0.0288 a=-0.10:-0.0146 a=+0.10:+0.0156 a=+0.20:+0.0317 a=+0.50:+0.0854
+[sweep] dz layer 29: a=-0.50:-0.0451 a=-0.20:-0.0184 a=-0.10:-0.0093 a=+0.10:+0.0096 a=+0.20:+0.0196 a=+0.50:+0.0513
+[sweep] dz layer 30: a=-0.50:-0.0019 a=-0.20:-0.0014 a=-0.10:-0.0007 a=+0.10:+0.0008 a=+0.20:+0.0015 a=+0.50:+0.0025
+[sweep] dz layer 31: a=-0.50:+0.0000 a=-0.20:+0.0000 a=-0.10:+0.0000 a=+0.10:+0.0000 a=+0.20:+0.0000 a=+0.50:+0.0000
+[sweep] gripper_cmd layer  0: a=-0.50:-0.3671 a=-0.20:-0.1105 a=-0.10:-0.0491 a=+0.10:+0.0592 a=+0.20:+0.1123 a=+0.50:+0.3074
+[sweep] gripper_cmd layer  1: a=-0.50:-0.3587 a=-0.20:-0.1075 a=-0.10:-0.0487 a=+0.10:+0.0613 a=+0.20:+0.1111 a=+0.50:+0.3007
+[sweep] gripper_cmd layer  2: a=-0.50:-0.3521 a=-0.20:-0.1054 a=-0.10:-0.0445 a=+0.10:+0.0582 a=+0.20:+0.1032 a=+0.50:+0.2769
+[sweep] gripper_cmd layer  3: a=-0.50:-0.3467 a=-0.20:-0.1083 a=-0.10:-0.0492 a=+0.10:+0.0574 a=+0.20:+0.1032 a=+0.50:+0.2657
+[sweep] gripper_cmd layer  4: a=-0.50:-0.3306 a=-0.20:-0.1090 a=-0.10:-0.0485 a=+0.10:+0.0571 a=+0.20:+0.1030 a=+0.50:+0.2556
+[sweep] gripper_cmd layer  5: a=-0.50:-0.2976 a=-0.20:-0.1000 a=-0.10:-0.0429 a=+0.10:+0.0512 a=+0.20:+0.0929 a=+0.50:+0.2262
+[sweep] gripper_cmd layer  6: a=-0.50:-0.3053 a=-0.20:-0.1006 a=-0.10:-0.0440 a=+0.10:+0.0543 a=+0.20:+0.0958 a=+0.50:+0.2415
+[sweep] gripper_cmd layer  7: a=-0.50:-0.2952 a=-0.20:-0.0979 a=-0.10:-0.0433 a=+0.10:+0.0533 a=+0.20:+0.0944 a=+0.50:+0.2416
+[sweep] gripper_cmd layer  8: a=-0.50:-0.2538 a=-0.20:-0.0889 a=-0.10:-0.0399 a=+0.10:+0.0482 a=+0.20:+0.0817 a=+0.50:+0.2050
+[sweep] gripper_cmd layer  9: a=-0.50:-0.2541 a=-0.20:-0.0900 a=-0.10:-0.0412 a=+0.10:+0.0506 a=+0.20:+0.0863 a=+0.50:+0.2116
+[sweep] gripper_cmd layer 10: a=-0.50:-0.2562 a=-0.20:-0.0882 a=-0.10:-0.0406 a=+0.10:+0.0503 a=+0.20:+0.0839 a=+0.50:+0.2040
+[sweep] gripper_cmd layer 11: a=-0.50:-0.2464 a=-0.20:-0.0829 a=-0.10:-0.0392 a=+0.10:+0.0483 a=+0.20:+0.0785 a=+0.50:+0.1901
+[sweep] gripper_cmd layer 12: a=-0.50:-0.2310 a=-0.20:-0.0748 a=-0.10:-0.0369 a=+0.10:+0.0443 a=+0.20:+0.0733 a=+0.50:+0.1675
+[sweep] gripper_cmd layer 13: a=-0.50:-0.2179 a=-0.20:-0.0733 a=-0.10:-0.0292 a=+0.10:+0.0421 a=+0.20:+0.0697 a=+0.50:+0.1534
+[sweep] gripper_cmd layer 14: a=-0.50:-0.1990 a=-0.20:-0.0690 a=-0.10:-0.0292 a=+0.10:+0.0416 a=+0.20:+0.0654 a=+0.50:+0.1559
+[sweep] gripper_cmd layer 15: a=-0.50:-0.1885 a=-0.20:-0.0688 a=-0.10:-0.0282 a=+0.10:+0.0410 a=+0.20:+0.0668 a=+0.50:+0.1584
+[sweep] gripper_cmd layer 16: a=-0.50:-0.1635 a=-0.20:-0.0625 a=-0.10:-0.0244 a=+0.10:+0.0361 a=+0.20:+0.0625 a=+0.50:+0.1486
+[sweep] gripper_cmd layer 17: a=-0.50:-0.1663 a=-0.20:-0.0572 a=-0.10:-0.0276 a=+0.10:+0.0370 a=+0.20:+0.0645 a=+0.50:+0.1558
+[sweep] gripper_cmd layer 18: a=-0.50:-0.1397 a=-0.20:-0.0534 a=-0.10:-0.0257 a=+0.10:+0.0364 a=+0.20:+0.0623 a=+0.50:+0.1551
+[sweep] gripper_cmd layer 19: a=-0.50:-0.1300 a=-0.20:-0.0507 a=-0.10:-0.0236 a=+0.10:+0.0342 a=+0.20:+0.0600 a=+0.50:+0.1449
+[sweep] gripper_cmd layer 20: a=-0.50:-0.1319 a=-0.20:-0.0507 a=-0.10:-0.0229 a=+0.10:+0.0338 a=+0.20:+0.0622 a=+0.50:+0.1440
+[sweep] gripper_cmd layer 21: a=-0.50:-0.1239 a=-0.20:-0.0468 a=-0.10:-0.0218 a=+0.10:+0.0325 a=+0.20:+0.0574 a=+0.50:+0.1324
+[sweep] gripper_cmd layer 22: a=-0.50:-0.1024 a=-0.20:-0.0398 a=-0.10:-0.0187 a=+0.10:+0.0288 a=+0.20:+0.0510 a=+0.50:+0.1072
+[sweep] gripper_cmd layer 23: a=-0.50:-0.0655 a=-0.20:-0.0252 a=-0.10:-0.0141 a=+0.10:+0.0205 a=+0.20:+0.0378 a=+0.50:+0.0812
+[sweep] gripper_cmd layer 24: a=-0.50:-0.0595 a=-0.20:-0.0227 a=-0.10:-0.0130 a=+0.10:+0.0188 a=+0.20:+0.0348 a=+0.50:+0.0755
+[sweep] gripper_cmd layer 25: a=-0.50:-0.0576 a=-0.20:-0.0207 a=-0.10:-0.0128 a=+0.10:+0.0170 a=+0.20:+0.0326 a=+0.50:+0.0691
+[sweep] gripper_cmd layer 26: a=-0.50:-0.0332 a=-0.20:-0.0152 a=-0.10:-0.0080 a=+0.10:+0.0095 a=+0.20:+0.0183 a=+0.50:+0.0363
+[sweep] gripper_cmd layer 27: a=-0.50:-0.0119 a=-0.20:-0.0052 a=-0.10:-0.0026 a=+0.10:+0.0040 a=+0.20:+0.0060 a=+0.50:+0.0081
+[sweep] gripper_cmd layer 28: a=-0.50:-0.0174 a=-0.20:-0.0075 a=-0.10:-0.0044 a=+0.10:+0.0058 a=+0.20:+0.0101 a=+0.50:+0.0208
+[sweep] gripper_cmd layer 29: a=-0.50:-0.0121 a=-0.20:-0.0058 a=-0.10:-0.0031 a=+0.10:+0.0048 a=+0.20:+0.0099 a=+0.50:+0.0134
+[sweep] gripper_cmd layer 30: a=-0.50:-0.0146 a=-0.20:-0.0061 a=-0.10:-0.0039 a=+0.10:+0.0058 a=+0.20:+0.0118 a=+0.50:+0.0209
+[sweep] gripper_cmd layer 31: a=-0.50:+0.0000 a=-0.20:+0.0000 a=-0.10:+0.0000 a=+0.10:+0.0000 a=+0.20:+0.0000 a=+0.50:+0.0000
+[ctrl] best dz observer is the last layer 31 (its output is never read); using layer 30 instead
+[ctrl] dz_high @L30: observer in-interval 0% -> 0%; predicted dz in-interval 6% -> 6%; mean dz -0.1378 -> -0.1378
+[ctrl] dz_low @L30: observer in-interval 6% -> 6%; predicted dz in-interval 10% -> 10%; mean dz -0.1378 -> -0.1379
+[sweep] per-frame logs -> feature_control/logs/smolvla_libero/frames_images.csv / .npz (387 conditions x 50 frames)
+[sweep] DONE -> feature_control/logs/smolvla_libero/sweep_results_images.json
+[plot] -> feature_control/logs/smolvla_libero/frames_examples_images.png, feature_control/logs/smolvla_libero/frames_ctrl_hist_images.png
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 741.08it/s]
+Loading  HuggingFaceTB/SmolVLM2-500M-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:  75%|███████▌  | 367/489 [00:00<00:00, 3581.13it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 3821.61it/s]
+[sweep] requested dtype float32; VLM weights are torch.float32; pooling all
+[ctrl] best dz observer is the last layer 31 (its output is never read); using layer 26 instead
+[ctrl] dz_high @L26: observer in-interval 0% -> 100%; predicted dz in-interval 6% -> 6%; mean dz -0.1384 -> -0.1339
+[ctrl] dz_low @L26: observer in-interval 2% -> 100%; predicted dz in-interval 12% -> 12%; mean dz -0.1384 -> -0.1410
+[sweep] per-frame logs -> feature_control/logs/smolvla_libero/frames_f32.csv / .npz (3 conditions x 50 frames)
+[sweep] DONE (controller only) -> feature_control/logs/smolvla_libero/sweep_results_f32.json
+[plot] -> feature_control/logs/smolvla_libero/frames_examples_f32.png, feature_control/logs/smolvla_libero/frames_ctrl_hist_f32.png
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 749.95it/s]
+Loading  HuggingFaceTB/SmolVLM2-500M-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 282/489 [00:00<00:00, 2813.24it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 3170.76it/s]
+[sweep] requested dtype float32; VLM weights are torch.float32; pooling no_state
+[ctrl] best dz observer is the last layer 31 (its output is never read); using layer 30 instead
+[ctrl] dz_high @L30: observer in-interval 0% -> 100%; predicted dz in-interval 6% -> 6%; mean dz -0.1384 -> -0.1386
+[ctrl] dz_low @L30: observer in-interval 6% -> 100%; predicted dz in-interval 12% -> 12%; mean dz -0.1384 -> -0.1383
+[sweep] per-frame logs -> feature_control/logs/smolvla_libero/frames_no_state_f32.csv / .npz (3 conditions x 50 frames)
+[sweep] DONE (controller only) -> feature_control/logs/smolvla_libero/sweep_results_no_state_f32.json
+[plot] -> feature_control/logs/smolvla_libero/frames_examples_no_state_f32.png, feature_control/logs/smolvla_libero/frames_ctrl_hist_no_state_f32.png
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 598.44it/s]
+Loading  HuggingFaceTB/SmolVLM2-500M-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 280/489 [00:00<00:00, 2786.04it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 3177.61it/s]
+[sweep] requested dtype float32; VLM weights are torch.float32; pooling images
+[ctrl] best dz observer is the last layer 31 (its output is never read); using layer 30 instead
+[ctrl] dz_high @L30: observer in-interval 0% -> 100%; predicted dz in-interval 6% -> 6%; mean dz -0.1384 -> -0.1384
+[ctrl] dz_low @L30: observer in-interval 6% -> 100%; predicted dz in-interval 12% -> 12%; mean dz -0.1384 -> -0.1384
+[sweep] per-frame logs -> feature_control/logs/smolvla_libero/frames_images_f32.csv / .npz (3 conditions x 50 frames)
+[sweep] DONE (controller only) -> feature_control/logs/smolvla_libero/sweep_results_images_f32.json
+[plot] -> feature_control/logs/smolvla_libero/frames_examples_images_f32.png, feature_control/logs/smolvla_libero/frames_ctrl_hist_images_f32.png
+Using env 'lerobot': /venv/lerobot/bin/python
+>>> MODEL=smolvla POLICY=HuggingFaceVLA/smolvla_libero DATASET=lerobot/libero RUN=smolvla_libero POOLINGS=all,no_state,images
+Packed: /root/results_fc_smolvla_libero_20261202_0017.tgz (108M)

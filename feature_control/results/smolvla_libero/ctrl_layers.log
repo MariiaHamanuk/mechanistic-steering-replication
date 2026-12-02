@@ -1,0 +1,60 @@
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 716.55it/s]
+Loading  HuggingFaceTB/SmolVLM2-500M-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:  70%|███████   | 344/489 [00:00<00:00, 3432.83it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 3804.70it/s]
+[sweep] requested dtype float32; VLM weights are torch.float32; pooling all
+[ctrl] dz_high @L4: observer in-interval 0% -> 100%; predicted dz in-interval 6% -> 8%; mean dz -0.1384 -> -0.1119
+[ctrl] dz_low @L4: observer in-interval 2% -> 100%; predicted dz in-interval 12% -> 12%; mean dz -0.1384 -> -0.1552
+[sweep] per-frame logs -> feature_control/logs/smolvla_libero/frames_f32_L4.csv / .npz (3 conditions x 50 frames)
+[sweep] DONE (controller only) -> feature_control/logs/smolvla_libero/sweep_results_f32_L4.json
+[plot] -> feature_control/logs/smolvla_libero/frames_examples_f32_L4.png, feature_control/logs/smolvla_libero/frames_ctrl_hist_f32_L4.png
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 767.70it/s]
+Loading  HuggingFaceTB/SmolVLM2-500M-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:  62%|██████▏   | 301/489 [00:00<00:00, 3002.66it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 3162.25it/s]
+[sweep] requested dtype float32; VLM weights are torch.float32; pooling all
+[ctrl] dz_high @L12: observer in-interval 0% -> 100%; predicted dz in-interval 6% -> 8%; mean dz -0.1384 -> -0.1211
+[ctrl] dz_low @L12: observer in-interval 2% -> 100%; predicted dz in-interval 12% -> 12%; mean dz -0.1384 -> -0.1482
+[sweep] per-frame logs -> feature_control/logs/smolvla_libero/frames_f32_L12.csv / .npz (3 conditions x 50 frames)
+[sweep] DONE (controller only) -> feature_control/logs/smolvla_libero/sweep_results_f32_L12.json
+[plot] -> feature_control/logs/smolvla_libero/frames_examples_f32_L12.png, feature_control/logs/smolvla_libero/frames_ctrl_hist_f32_L12.png
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 855.41it/s]
+Loading  HuggingFaceTB/SmolVLM2-500M-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 351/489 [00:00<00:00, 3508.56it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 3387.81it/s]
+[sweep] requested dtype float32; VLM weights are torch.float32; pooling all
+[ctrl] dz_high @L20: observer in-interval 0% -> 100%; predicted dz in-interval 6% -> 8%; mean dz -0.1384 -> -0.1286
+[ctrl] dz_low @L20: observer in-interval 2% -> 100%; predicted dz in-interval 12% -> 12%; mean dz -0.1384 -> -0.1438
+[sweep] per-frame logs -> feature_control/logs/smolvla_libero/frames_f32_L20.csv / .npz (3 conditions x 50 frames)
+[sweep] DONE (controller only) -> feature_control/logs/smolvla_libero/sweep_results_f32_L20.json
+[plot] -> feature_control/logs/smolvla_libero/frames_examples_f32_L20.png, feature_control/logs/smolvla_libero/frames_ctrl_hist_f32_L20.png
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 680.37it/s]
+Loading  HuggingFaceTB/SmolVLM2-500M-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 286/489 [00:00<00:00, 2851.95it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 3353.19it/s]
+[sweep] requested dtype float32; VLM weights are torch.float32; pooling no_state
+[ctrl] dz_high @L4: observer in-interval 0% -> 100%; predicted dz in-interval 6% -> 8%; mean dz -0.1384 -> -0.1166
+[ctrl] dz_low @L4: observer in-interval 2% -> 100%; predicted dz in-interval 12% -> 12%; mean dz -0.1384 -> -0.1519
+[sweep] per-frame logs -> feature_control/logs/smolvla_libero/frames_no_state_f32_L4.csv / .npz (3 conditions x 50 frames)
+[sweep] DONE (controller only) -> feature_control/logs/smolvla_libero/sweep_results_no_state_f32_L4.json
+[plot] -> feature_control/logs/smolvla_libero/frames_examples_no_state_f32_L4.png, feature_control/logs/smolvla_libero/frames_ctrl_hist_no_state_f32_L4.png
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 692.99it/s]
+Loading  HuggingFaceTB/SmolVLM2-500M-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 284/489 [00:00<00:00, 2753.53it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 2806.86it/s]
+[sweep] requested dtype float32; VLM weights are torch.float32; pooling no_state
+[ctrl] dz_high @L12: observer in-interval 0% -> 100%; predicted dz in-interval 6% -> 8%; mean dz -0.1384 -> -0.1243
+[ctrl] dz_low @L12: observer in-interval 2% -> 100%; predicted dz in-interval 12% -> 12%; mean dz -0.1384 -> -0.1466
+[sweep] per-frame logs -> feature_control/logs/smolvla_libero/frames_no_state_f32_L12.csv / .npz (3 conditions x 50 frames)
+[sweep] DONE (controller only) -> feature_control/logs/smolvla_libero/sweep_results_no_state_f32_L12.json
+[plot] -> feature_control/logs/smolvla_libero/frames_examples_no_state_f32_L12.png, feature_control/logs/smolvla_libero/frames_ctrl_hist_no_state_f32_L12.png
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 666.11it/s]
+Loading  HuggingFaceTB/SmolVLM2-500M-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:  64%|██████▍   | 313/489 [00:00<00:00, 3115.84it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 3287.44it/s]
+[sweep] requested dtype float32; VLM weights are torch.float32; pooling no_state
+[ctrl] dz_high @L20: observer in-interval 0% -> 100%; predicted dz in-interval 6% -> 8%; mean dz -0.1384 -> -0.1304
+[ctrl] dz_low @L20: observer in-interval 2% -> 100%; predicted dz in-interval 12% -> 12%; mean dz -0.1384 -> -0.1431
+[sweep] per-frame logs -> feature_control/logs/smolvla_libero/frames_no_state_f32_L20.csv / .npz (3 conditions x 50 frames)
+[sweep] DONE (controller only) -> feature_control/logs/smolvla_libero/sweep_results_no_state_f32_L20.json
+[plot] -> feature_control/logs/smolvla_libero/frames_examples_no_state_f32_L20.png, feature_control/logs/smolvla_libero/frames_ctrl_hist_no_state_f32_L20.png

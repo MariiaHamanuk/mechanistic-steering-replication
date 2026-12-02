@@ -1,0 +1,9 @@
+Wed Dec  2 01:19:48 UTC 2026
+name, memory.total [MiB], driver_version
+NVIDIA GeForce RTX 4080 SUPER, 32760 MiB, 610.57.04
+cpus: 96
+               total        used        free      shared  buff/cache   available
+Mem:             188          34          47           0         108         153
+17089888df01cce14f86d207ab48872126e31de1
+silenced scikit-learn warnings for better readability
+3.12.16 torch 2.15.0+cu132 cuda 13.2 lerobot 0.7.0 sklearn 1.9.1
