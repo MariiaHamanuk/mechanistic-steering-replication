@@ -18,7 +18,8 @@
 #   COEFS="1 2 4 8"  RANDOM_COEFS="4"  RANDOM_SEEDS="0 1 2"   -> alpha grid for sweep / random
 #   VIDEO=true|false                               -> save episode videos (default: on for steer, off for sweep/random)
 #   EXP_GOAL="..."                                 -> hypothesis text for the sheet
-# Use the same TRIALS for baseline, sweep and random: runs are paired with the baseline by (task, init state).
+#   MAX_TASKS=5                                    -> only the first N of the 10 tasks (cheaper)
+# Use the same TRIALS and MAX_TASKS for baseline, sweep and random: runs are paired with the baseline by (task, init state).
 set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")"/../.. && pwd)"
@@ -41,8 +42,13 @@ RANDOM_COEFS="${RANDOM_COEFS:-4}"
 RANDOM_SEEDS="${RANDOM_SEEDS:-0 1 2}"
 LOGS="libero_experiments/logs"
 
+MAX_TASKS="${MAX_TASKS:-}"
+
 run_eval() {
-  python libero_experiments/scripts/run_eval.py --config "$CFG" "$@"
+  local extra=()
+  # MAX_TASKS=N: only the first N tasks of the suite (cheaper). Use the same value for baseline and steering runs.
+  [ -n "$MAX_TASKS" ] && extra=(--override env.max_tasks="$MAX_TASKS")
+  python libero_experiments/scripts/run_eval.py --config "$CFG" "${extra[@]}" "$@"
 }
 
 smoke() {
@@ -122,5 +128,5 @@ case "${1:-}" in
   runs) runs ;;
   mi) baseline; sweep; random_ctrl; pack ;;  # keep going if one run fails; logs say which
   pack) pack ;;
-  *) sed -n '2,24p' "$0"; exit 1 ;;
+  *) sed -n '2,22p' "$0"; exit 1 ;;
 esac

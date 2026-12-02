@@ -20,6 +20,7 @@
 #   POLICY=lerobot/pi05_libero  DATASET=lerobot/libero  N_EPISODES=400  STRIDE=10  RUN=pi05_libero
 #   CTRL_LAYERS=4,5,6,7,8  MARGIN_SD=1.0  SUITE=libero_10  TRIALS=3  TARGETS=dz_high,dz_low
 #   ALPHAS=""  (e.g. "-0.3,0.3": add fixed-shift conditions)  RANDOM_CTRL=0|1  (matched random-direction control)
+#   N_TASKS=5  (rollout_par: only the first N tasks, cheaper)
 set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")"/../.. && pwd)"
@@ -100,8 +101,8 @@ except Exception:
 EOF
 }
 rollout_par() {
-  local parts="${PARTS:-$(auto_parts)}" n_tasks=10 tag="_L48_m${MARGIN_SD}" i groups pids=()
-  [ "$SUITE" = "libero_90" ] && n_tasks=90
+  local parts="${PARTS:-$(auto_parts)}" n_tasks="${N_TASKS:-10}" tag="_L48_m${MARGIN_SD}" i groups pids=()
+  [ "$SUITE" = "libero_90" ] && [ -z "${N_TASKS:-}" ] && n_tasks=90
   echo ">>> PARALLEL ROLLOUT in $SUITE: $parts processes, layers $CTRL_LAYERS, $TRIALS trial(s) per task"
   for i in $(seq 0 $((parts - 1))); do
     groups="$(python -c "print(','.join(str(t) for t in range($n_tasks) if t % $parts == $i))")"
@@ -139,5 +140,5 @@ case "${1:-}" in
   rollout_par) rollout_par ;;
   fc2) rollout_par; ctrl48; pack ;;  # main result first; keep going if a step fails
   pack) pack ;;
-  *) sed -n '2,22p' "$0"; exit 1 ;;
+  *) sed -n '2,23p' "$0"; exit 1 ;;
 esac
