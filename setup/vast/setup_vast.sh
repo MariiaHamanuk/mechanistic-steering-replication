@@ -38,7 +38,12 @@ if conda env list | grep -qE "^$ENV_NAME\s"; then
 else
   conda env create -f /tmp/environment.openvla.noflash.yml
 fi
-set +u; conda activate "$ENV_NAME"; set -u  # conda activate.d scripts are not nounset-safe
+set +u; deactivate 2>/dev/null || true; conda activate "$ENV_NAME"; set -u  # conda activate.d scripts are not nounset-safe
+# Some vast templates auto-activate their own venv (/venv/main): put the env's bin/ first explicitly,
+# otherwise pip/python below silently install into the template's python.
+ENV_PREFIX="$(conda env list | awk -v n="$ENV_NAME" '$1==n {print $NF}')"
+export PATH="$ENV_PREFIX/bin:$PATH"; hash -r
+echo "Using python: $(command -v python)"
 pip install -e .
 # Same editable-install issue as LIBERO below: put src/ on sys.path explicitly.
 echo "$REPO_ROOT/src" > "$(python -c 'import site; print(site.getsitepackages()[0])')/vla_mech_interp_src.pth"

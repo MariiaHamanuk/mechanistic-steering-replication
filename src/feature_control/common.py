@@ -25,6 +25,10 @@ def load_policy(path: str, device: str = "cuda", dtype: str = "bfloat16"):
     cfg.device = device
     if hasattr(cfg, "dtype"):
         cfg.dtype = torch.bfloat16 if dtype == "bfloat16" else torch.float32
+    if getattr(cfg, "compile_model", False):
+        # e.g. lerobot/pi05_libero_finetuned ships compile_model=True (max-autotune): >10 min of kernel
+        # benchmarking before the first step, and our forward hooks do not need it.
+        cfg.compile_model = False
     policy = get_policy_class(cfg.type).from_pretrained(path, config=cfg)
     policy.to(device).eval()
     pre, post = make_pre_post_processors(

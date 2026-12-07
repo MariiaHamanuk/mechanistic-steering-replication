@@ -36,6 +36,18 @@ export CMAKE_POLICY_VERSION_MINIMUM=3.5
 pip install "lerobot[pi,libero]==$LEROBOT_VERSION" scikit-learn matplotlib
 # Our code lives in src/: put it on sys.path (no reinstall of our package's deps needed).
 echo "$REPO_ROOT/src" > "$(python -c 'import site; print(site.getsitepackages()[0])')/vla_mech_interp_src.pth"
+# The pip LIBERO package (from lerobot[libero]) ships without scene/object assets, and with no config
+# it asks for paths interactively on import, which kills non-interactive runs (rollout.py). Point the
+# library's own config at a clone of the original repo, which has the assets.
+if [ ! -f "$HOME/.libero/config.yaml" ] && [ -z "${LIBERO_CONFIG_PATH:-}" ]; then
+  LIBERO_DIR="${LIBERO_DIR:-$(dirname "$REPO_ROOT")/LIBERO}"
+  [ -d "$LIBERO_DIR/.git" ] || git clone --depth 1 https://github.com/Lifelong-Robot-Learning/LIBERO.git "$LIBERO_DIR"
+  R="$LIBERO_DIR/libero/libero"
+  mkdir -p "$HOME/.libero"
+  printf 'benchmark_root: %s\nbddl_files: %s\ninit_states: %s\ndatasets: %s\nassets: %s\n' \
+    "$R" "$R/bddl_files" "$R/init_files" "$LIBERO_DIR/libero/datasets" "$R/assets" > "$HOME/.libero/config.yaml"
+  echo "Wrote $HOME/.libero/config.yaml -> $LIBERO_DIR"
+fi
 
 echo "=== [4/4] Sanity check: GPU, lerobot imports, Hugging Face access ==="
 python - <<'EOF'

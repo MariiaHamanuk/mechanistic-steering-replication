@@ -31,7 +31,8 @@ activate_env lerobot || exit 1
 cd "$REPO_ROOT"
 export MUJOCO_GL=egl
 
-POLICY="${POLICY:-lerobot/pi05_libero}"
+# lerobot/pi05_libero ships no normalization stats: its actions come out unscaled and every LIBERO task fails.
+POLICY="${POLICY:-lerobot/pi05_libero_finetuned}"
 DATASET="${DATASET:-lerobot/libero}"
 N_EPISODES="${N_EPISODES:-400}"
 STRIDE="${STRIDE:-10}"

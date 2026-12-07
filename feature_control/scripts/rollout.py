@@ -146,6 +146,8 @@ class MatchedRandomSteer(Steer):
     def delta(self, x: torch.Tensor) -> torch.Tensor:
         u = super().delta(x)
         r = torch.as_tensor(self.direction, device=x.device, dtype=torch.float32)
+        if self.mode == "fixed" and self.alpha < 0:
+            r = -r  # keep +alpha and -alpha controls distinct (the norm alone drops the sign)
         return u.norm(dim=1, keepdim=True) * r[None, :]
 
 

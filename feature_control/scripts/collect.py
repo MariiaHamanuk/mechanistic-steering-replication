@@ -30,7 +30,8 @@ from feature_control.hooks import PrefixTap  # noqa: E402
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--policy", default="lerobot/pi05_libero")
+    # lerobot/pi05_libero ships no normalization stats (its actions come out unscaled): use the finetuned repo
+    p.add_argument("--policy", default="lerobot/pi05_libero_finetuned")
     p.add_argument("--dataset", default="lerobot/libero")
     p.add_argument("--n_episodes", type=int, default=400, help="random episodes (of 1693 in lerobot/libero)")
     p.add_argument("--stride", type=int, default=10, help="take every k-th frame (10 = 1 frame/s at 10 fps)")

@@ -26,7 +26,9 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")"/../.. && pwd)"
 CONDA_DIR="${CONDA_DIR:-$HOME/miniconda3}"
 # shellcheck disable=SC1091
 source "$CONDA_DIR/etc/profile.d/conda.sh"
-set +u; conda activate openvla-interp; set -u  # conda activate.d scripts are not nounset-safe
+set +u; deactivate 2>/dev/null || true; conda activate openvla-interp; set -u  # conda activate.d scripts are not nounset-safe
+# Template venvs (/venv/main) can stay first on PATH: put the env's bin/ first explicitly.
+export PATH="$(conda env list | awk '$1=="openvla-interp" {print $NF}')/bin:$PATH"; hash -r
 
 cd "$REPO_ROOT/openvla"
 export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl
